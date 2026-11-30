@@ -1,0 +1,183 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+.....................................FF........................FF....... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..................................................................ssssss [ 63%]
+sssssssssssssss..................ss..................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....................................s.................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+_______________ test_duration_parses_valid_values[90-expected0] ________________
+
+value = '90', expected = datetime.timedelta(seconds=90)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", timedelta(seconds=90)),
+            ("2.5", timedelta(seconds=2.5)),
+            ("45s", timedelta(seconds=45)),
+            ("10m", timedelta(minutes=10)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5h", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1m30s500ms", timedelta(minutes=1, seconds=30, milliseconds=500)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+        ],
+    )
+    def test_duration_parses_valid_values(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:679: in convert
+    self.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, message = "'90' is not a valid duration.", param = None
+ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: '90' is not a valid duration.
+
+src/click/types.py:224: BadParameter
+_______________ test_duration_parses_valid_values[2.5-expected1] _______________
+
+value = '2.5', expected = datetime.timedelta(seconds=2, microseconds=500000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", timedelta(seconds=90)),
+            ("2.5", timedelta(seconds=2.5)),
+            ("45s", timedelta(seconds=45)),
+            ("10m", timedelta(minutes=10)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5h", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1m30s500ms", timedelta(minutes=1, seconds=30, milliseconds=500)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+        ],
+    )
+    def test_duration_parses_valid_values(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:679: in convert
+    self.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, message = "'2.5' is not a valid duration.", param = None
+ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: '2.5' is not a valid duration.
+
+src/click/types.py:224: BadParameter
+______________________ test_duration_equal_bounds_allowed ______________________
+
+    def test_duration_equal_bounds_allowed():
+        ty = click.Duration(min=timedelta(minutes=1), max=timedelta(minutes=1))
+>       assert ty.convert("60", None, None) == timedelta(minutes=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:679: in convert
+    self.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, message = "'60' is not a valid duration.", param = None
+ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: '60' is not a valid duration.
+
+src/click/types.py:224: BadParameter
+_ test_duration_range_message[kwargs0-0-0:00:00 is not in the range x>=0:00:01.] _
+
+kwargs = {'min': datetime.timedelta(seconds=1)}, value = '0'
+expected = '0:00:00 is not in the range x>=0:00:01.'
+
+    @pytest.mark.parametrize(
+        ("kwargs", "value", "expected"),
+        [
+            ({"min": timedelta(seconds=1)}, "0", "0:00:00 is not in the range x>=0:00:01."),
+            ({"max": timedelta(minutes=5)}, "6m", "0:06:00 is not in the range x<=0:05:00."),
+            (
+                {"min": timedelta(seconds=1), "max": timedelta(minutes=5)},
+                "1h",
+                "1:00:00 is not in the range 0:00:01<=x<=0:05:00.",
+            ),
+        ],
+    )
+    def test_duration_range_message(kwargs, value, expected):
+        with pytest.raises(click.BadParameter) as exc:
+            click.Duration(**kwargs).convert(value, None, None)
+>       assert exc.value.message == expected
+E       assert "'0' is not a valid duration." == '0:00:00 is n...e x>=0:00:01.'
+E         
+E         - 0:00:00 is not in the range x>=0:00:01.
+E         + '0' is not a valid duration.
+
+tests/test_harbor_feature.py:114: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_parses_valid_values[90-expected0]
+FAILED tests/test_harbor_feature.py::test_duration_parses_valid_values[2.5-expected1]
+FAILED tests/test_harbor_feature.py::test_duration_equal_bounds_allowed - cli...
+FAILED tests/test_harbor_feature.py::test_duration_range_message[kwargs0-0-0:00:00 is not in the range x>=0:00:01.]
+4 failed, 2460 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.51s
+pytest exit code: 1

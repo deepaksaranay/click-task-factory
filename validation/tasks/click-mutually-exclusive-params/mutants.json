@@ -1,0 +1,56 @@
+[
+  {
+    "file": "src/click/core.py",
+    "line": 1087,
+    "original": "        for group in mutually_exclusive or ():",
+    "mutated": "        for group in mutually_exclusive and ():",
+    "operator": "or -> and",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1090,
+    "original": "            if len(names) < 2:",
+    "mutated": "            if len(names) <= 2:",
+    "operator": "< -> <=",
+    "reward": 0.7692,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1095,
+    "original": "            unknown = [name for name in names if name not in param_names]",
+    "mutated": "            unknown = [name for name in names if name in param_names]",
+    "operator": "\\bnot -> del",
+    "reward": 0.1538,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1114,
+    "original": "            if len(given) < 2:",
+    "mutated": "            if len(given) <= 2:",
+    "operator": "< -> <=",
+    "reward": 0.6923,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1127,
+    "original": "            joined = f\"{', '.join(labels[:-1])} and {labels[-1]}\"",
+    "mutated": "            joined = f\"{', '.join(labels[:-1])} or {labels[-1]}\"",
+    "operator": "and -> or",
+    "reward": 0.6923,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1440,
+    "original": "        if self.mutually_exclusive and not ctx.resilient_parsing:",
+    "mutated": "        if self.mutually_exclusive or not ctx.resilient_parsing:",
+    "operator": "and -> or",
+    "reward": 0.9231,
+    "killed": true
+  }
+]

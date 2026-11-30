@@ -1,0 +1,22 @@
+{
+  "reward": 0.15384615384615385,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 2,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_attribute_is_normalised",
+    "tests/test_harbor_feature.py::test_defaults_do_not_count",
+    "tests/test_harbor_feature.py::test_environment_variable_counts_as_explicit",
+    "tests/test_harbor_feature.py::test_help_not_blocked",
+    "tests/test_harbor_feature.py::test_none_given_allowed",
+    "tests/test_harbor_feature.py::test_resilient_parsing_skips_check",
+    "tests/test_harbor_feature.py::test_single_option_allowed",
+    "tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order",
+    "tests/test_harbor_feature.py::test_two_options_conflict",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

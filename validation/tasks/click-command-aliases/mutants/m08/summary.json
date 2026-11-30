@@ -1,0 +1,12 @@
+{
+  "reward": 0.9090909090909091,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 10,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name"
+  ]
+}

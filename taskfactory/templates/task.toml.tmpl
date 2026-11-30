@@ -1,0 +1,35 @@
+schema_version = "1.4"
+
+[task]
+name = "$org/$task_id"
+version = "1.0.0"
+description = "$title"
+keywords = $keywords
+
+[metadata]
+repository = "$repo_slug"
+repository_url = "$repo_url"
+base_commit = "$base_commit"
+base_ref = "$base_ref"
+language = "python"
+test_runner = "pytest"
+license = "$license"
+task_type = "feature"
+category = "$category"
+difficulty = "$difficulty"
+touched_files = $touched_files
+fail_to_pass_count = $f2p_count
+pass_to_pass_count = $p2p_count
+generator = "click-task-factory"
+generation_model = "$model"
+
+[verifier]
+timeout_sec = $verifier_timeout
+
+[agent]
+timeout_sec = $agent_timeout
+
+[environment]
+build_timeout_sec = $build_timeout
+cpus = 2
+memory_mb = 4096

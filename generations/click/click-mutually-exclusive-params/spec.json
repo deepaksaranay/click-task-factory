@@ -1,0 +1,14 @@
+{
+  "id": "click-mutually-exclusive-params",
+  "title": "Mutually exclusive parameters",
+  "category": "command-validation",
+  "difficulty": "medium",
+  "touched_files": [
+    "src/click/core.py"
+  ],
+  "new_symbols": [
+    "mutually_exclusive",
+    "_check_mutually_exclusive"
+  ],
+  "model": "claude-opus-5-5"
+}

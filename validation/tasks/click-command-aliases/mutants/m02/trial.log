@@ -1,0 +1,39 @@
+Applied reference solution for click-command-aliases
+
+        _check_nested_chain(self, name, cmd, register=True)
+    
+        for other_name, other in self.commands.items():
+            if other_name == name:
+                continue
+    
+            other_aliases = getattr(other, "aliases", ())
+    
+            if name in other_aliases:
+                raise ValueError(
+                    f"Command name {name!r} is already an alias of {other_name!r}."
+                )
+    
+            for alias in cmd.aliases:
+                if alias != other_name or alias in other_aliases:
+>                   raise ValueError(
+                        f"Alias {alias!r} conflicts with command {other_name!r}."
+                    )
+E                   ValueError: Alias 'rm' conflicts with command 'status'.
+
+src/click/core.py:1829: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_reregistering_same_name_is_allowed
+1 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.31s
+pytest exit code: 1
+{
+  "reward": 0.9090909090909091,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 10,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_reregistering_same_name_is_allowed"
+  ]
+}

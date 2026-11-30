@@ -1,0 +1,92 @@
+[
+  {
+    "file": "src/click/types.py",
+    "line": 765,
+    "original": "        min_open: bool = False,",
+    "mutated": "        min_open: bool = True,",
+    "operator": "\\bFalse\\b -> True",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 766,
+    "original": "        max_open: bool = False,",
+    "mutated": "        max_open: bool = True,",
+    "operator": "\\bFalse\\b -> True",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 774,
+    "original": "        if step is not None and step < 1:",
+    "mutated": "        if step is not None and step <= 1:",
+    "operator": "< -> <=",
+    "reward": 0.9231,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 782,
+    "original": "        if self.step is not None:",
+    "mutated": "        if self.step is None:",
+    "operator": "\\bnot -> del",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 789,
+    "original": "            return 0",
+    "mutated": "            pass",
+    "operator": "statement deletion",
+    "reward": 0.9231,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 791,
+    "original": "        return self.min + 1 if self.min_open else self.min",
+    "mutated": "        pass",
+    "operator": "statement deletion",
+    "reward": 0.4615,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 801,
+    "original": "        if self.step is not None:",
+    "mutated": "        if self.step is None:",
+    "operator": "\\bnot -> del",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 807,
+    "original": "                rv -= (rv - base) % self.step",
+    "mutated": "                rv += (rv - base) % self.step",
+    "operator": "-= -> +=",
+    "reward": 0.9231,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 811,
+    "original": "                    _(\"{value} is not a valid step of {step} from {base}.\").format(",
+    "mutated": "                    _(\"{value} is a valid step of {step} from {base}.\").format(",
+    "operator": "\\bnot -> del",
+    "reward": 0.6923,
+    "killed": true
+  },
+  {
+    "file": "src/click/types.py",
+    "line": 823,
+    "original": "        if self.step is not None:",
+    "mutated": "        if self.step is None:",
+    "operator": "\\bnot -> del",
+    "reward": 0.0,
+    "killed": true
+  }
+]

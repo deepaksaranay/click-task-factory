@@ -1,0 +1,40 @@
+Applied reference solution for click-duration-param-type
+
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:31: Failed
+_________________ test_duration_rejects_invalid_values[30m1h] __________________
+
+value = '30m1h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:31: Failed
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h1h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[30m1h]
+2 failed, 2462 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.18s
+pytest exit code: 1
+{
+  "reward": 0.9333333333333333,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 28,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h1h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[30m1h]"
+  ]
+}

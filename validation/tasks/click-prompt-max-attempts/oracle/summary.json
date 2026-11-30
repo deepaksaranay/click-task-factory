@@ -1,0 +1,10 @@
+{
+  "reward": 1.0,
+  "fail_to_pass_total": 8,
+  "fail_to_pass_passed": 8,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": []
+}

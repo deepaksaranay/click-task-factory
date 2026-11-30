@@ -1,0 +1,10 @@
+[
+ "tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt",
+ "tests/test_harbor_feature.py::test_empty_input_does_not_count",
+ "tests/test_harbor_feature.py::test_invalid_max_attempts[-3]",
+ "tests/test_harbor_feature.py::test_invalid_max_attempts[0]",
+ "tests/test_harbor_feature.py::test_option_prompt_max_attempts",
+ "tests/test_harbor_feature.py::test_option_prompt_max_attempts_default_unlimited",
+ "tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts",
+ "tests/test_harbor_feature.py::test_prompt_succeeds_before_limit"
+]

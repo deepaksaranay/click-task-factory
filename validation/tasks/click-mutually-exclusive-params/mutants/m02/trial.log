@@ -1,0 +1,49 @@
+Applied reference solution for click-mutually-exclusive-params
+
+    
+            unknown = [name for name in names if name in param_names]
+    
+            if unknown:
+>               raise ValueError(
+                    "Unknown parameter in mutually exclusive group:"
+                    f" {', '.join(unknown)}."
+                )
+E               ValueError: Unknown parameter in mutually exclusive group: as_json, as_yaml, as_csv.
+
+src/click/core.py:1098: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_attribute_is_normalised - ValueErro...
+FAILED tests/test_harbor_feature.py::test_single_option_allowed - ValueError:...
+FAILED tests/test_harbor_feature.py::test_none_given_allowed - ValueError: Un...
+FAILED tests/test_harbor_feature.py::test_two_options_conflict - ValueError: ...
+FAILED tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order
+FAILED tests/test_harbor_feature.py::test_environment_variable_counts_as_explicit
+FAILED tests/test_harbor_feature.py::test_defaults_do_not_count - ValueError:...
+FAILED tests/test_harbor_feature.py::test_argument_label - ValueError: Unknow...
+FAILED tests/test_harbor_feature.py::test_help_not_blocked - ValueError: Unkn...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - ValueError: Unkno...
+FAILED tests/test_harbor_feature.py::test_resilient_parsing_skips_check - Val...
+11 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.00s
+pytest exit code: 1
+{
+  "reward": 0.15384615384615385,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 2,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_attribute_is_normalised",
+    "tests/test_harbor_feature.py::test_defaults_do_not_count",
+    "tests/test_harbor_feature.py::test_environment_variable_counts_as_explicit",
+    "tests/test_harbor_feature.py::test_help_not_blocked",
+    "tests/test_harbor_feature.py::test_none_given_allowed",
+    "tests/test_harbor_feature.py::test_resilient_parsing_skips_check",
+    "tests/test_harbor_feature.py::test_single_option_allowed",
+    "tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order",
+    "tests/test_harbor_feature.py::test_two_options_conflict",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

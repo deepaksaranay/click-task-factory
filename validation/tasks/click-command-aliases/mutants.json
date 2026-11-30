@@ -1,0 +1,83 @@
+[
+  {
+    "file": "src/click/core.py",
+    "line": 1082,
+    "original": "        self.aliases: list[str] = list(aliases or ())",
+    "mutated": "        self.aliases: list[str] = list(aliases and ())",
+    "operator": "or -> and",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1817,
+    "original": "            if other_name == name:",
+    "mutated": "            if other_name != name:",
+    "operator": "== -> !=",
+    "reward": 0.6364,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1828,
+    "original": "                if alias == other_name or alias in other_aliases:",
+    "mutated": "                if alias != other_name or alias in other_aliases:",
+    "operator": "== -> !=",
+    "reward": 0.9091,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1841,
+    "original": "                return name",
+    "mutated": "                pass",
+    "operator": "statement deletion",
+    "reward": 0.7273,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 1843,
+    "original": "        return None",
+    "mutated": "        pass",
+    "operator": "statement deletion",
+    "reward": 1.0,
+    "killed": false
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 2001,
+    "original": "            if name is not None:",
+    "mutated": "            if name is None:",
+    "operator": "\\bnot -> del",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 2004,
+    "original": "        return cmd",
+    "mutated": "        pass",
+    "operator": "statement deletion",
+    "reward": 0.0,
+    "killed": true
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 2159,
+    "original": "        if cmd is not None and cmd_name not in self.commands:",
+    "mutated": "        if cmd is not None or cmd_name not in self.commands:",
+    "operator": "and -> or",
+    "reward": 1.0,
+    "killed": false
+  },
+  {
+    "file": "src/click/core.py",
+    "line": 2160,
+    "original": "            cmd_name = self._resolve_alias(cmd_name) or cmd_name",
+    "mutated": "            cmd_name = self._resolve_alias(cmd_name) and cmd_name",
+    "operator": "or -> and",
+    "reward": 0.9091,
+    "killed": true
+  }
+]

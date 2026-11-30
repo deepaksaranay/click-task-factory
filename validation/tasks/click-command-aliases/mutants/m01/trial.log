@@ -1,0 +1,42 @@
+Applied reference solution for click-command-aliases
+
+            if other_name != name:
+                continue
+    
+            other_aliases = getattr(other, "aliases", ())
+    
+            if name in other_aliases:
+                raise ValueError(
+                    f"Command name {name!r} is already an alias of {other_name!r}."
+                )
+    
+            for alias in cmd.aliases:
+                if alias == other_name or alias in other_aliases:
+>                   raise ValueError(
+                        f"Alias {alias!r} conflicts with command {other_name!r}."
+                    )
+E                   ValueError: Alias 'rm' conflicts with command 'remove'.
+
+src/click/core.py:1829: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_alias_conflicts_with_existing_command_name
+FAILED tests/test_harbor_feature.py::test_alias_conflicts_with_existing_alias
+FAILED tests/test_harbor_feature.py::test_name_conflicts_with_existing_alias
+FAILED tests/test_harbor_feature.py::test_reregistering_same_name_is_allowed
+4 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.13s
+pytest exit code: 1
+{
+  "reward": 0.6363636363636364,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 7,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_alias_conflicts_with_existing_alias",
+    "tests/test_harbor_feature.py::test_alias_conflicts_with_existing_command_name",
+    "tests/test_harbor_feature.py::test_name_conflicts_with_existing_alias",
+    "tests/test_harbor_feature.py::test_reregistering_same_name_is_allowed"
+  ]
+}

@@ -1,0 +1,12 @@
+Applied reference solution for click-mutually-exclusive-params
+
+ImportError while loading conftest '/home/claude/click-task-factory/.cache/worktrees/click-mutually-exclusive-params/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunner
+src/click/__init__.py:10: in <module>
+    from .core import Argument as Argument
+E     File "/home/claude/click-task-factory/.cache/worktrees/click-mutually-exclusive-params/src/click/core.py", line 1129
+E       _("Options {names} are mutually exclusive.").format(names=joined),
+E   IndentationError: unexpected indent
+pytest exit code: 4
+No test results ([Errno 2] No such file or directory: '/home/claude/click-task-factory/validation/tasks/click-mutually-exclusive-params/mutants/m07/test_results.json'); environment failure, reward is null.

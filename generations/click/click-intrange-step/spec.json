@@ -1,0 +1,13 @@
+{
+  "id": "click-intrange-step",
+  "title": "Add a step grid to IntRange",
+  "category": "param-type-behaviour",
+  "difficulty": "medium",
+  "touched_files": [
+    "src/click/types.py"
+  ],
+  "new_symbols": [
+    "_step_base"
+  ],
+  "model": "claude-opus-5-5"
+}

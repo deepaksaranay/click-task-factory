@@ -1,0 +1,693 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................F.. [ 11%]
+......................................................F................. [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+......................................FFFF.F....F....................... [ 29%]
+..........................................F............................. [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.................................................sssssssssssssssssssss.. [ 64%]
+................ss...................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+....................s........................FFFFFFFFF.................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+............F........................................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+___________ test_other_command_invoke_with_defaults[opt_params15-0] ____________
+
+runner = <click.testing.CliRunner object at 0x7fb64c6c14e0>
+opt_params = {'count': True}, expected = 0
+
+    @pytest.mark.parametrize(
+        ("opt_params", "expected"),
+        (
+            # Original tests.
+            ({"type": click.INT, "default": 42}, 42),
+            ({"type": click.INT, "default": "15"}, 15),
+            ({"multiple": True}, ()),
+            # SENTINEL value tests.
+            ({"default": None}, None),
+            ({"type": click.STRING}, None),  # No default specified, should be None.
+            ({"type": click.BOOL, "default": False}, False),
+            ({"type": click.BOOL, "default": True}, True),
+            ({"type": click.FLOAT, "default": 3.14}, 3.14),
+            # Multiple with default.
+            ({"multiple": True, "default": [1, 2, 3]}, (1, 2, 3)),
+            ({"multiple": True, "default": ()}, ()),
+            # Required option without value should use SENTINEL behavior.
+            ({"required": False}, None),
+            # Choice type with default.
+            ({"type": click.Choice(["a", "b", "c"]), "default": "b"}, "b"),
+            # Path type with default.
+            ({"type": click.Path(), "default": "/tmp"}, "/tmp"),
+            # Flag options.
+            ({"is_flag": True, "default": False}, False),
+            ({"is_flag": True, "default": True}, True),
+            # Count option.
+            ({"count": True}, 0),
+            # Hidden option.
+            ({"hidden": True, "default": "secret"}, "secret"),
+        ),
+    )
+    def test_other_command_invoke_with_defaults(runner, opt_params, expected):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            return ctx.invoke(other_cmd)
+    
+        @click.command()
+        @click.option("-a", **opt_params)
+        @click.pass_context
+        def other_cmd(ctx, a):
+            return ctx.info_name, a
+    
+        result = runner.invoke(cli, standalone_mode=False)
+    
+>       assert result.return_value == ("other", expected)
+E       assert None == ('other', 0)
+E        +  where None = <Result TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'")>.return_value
+
+tests/test_commands.py:276: AssertionError
+___________________________ test_unprocessed_options ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fb64c1c6ac0>
+
+    def test_unprocessed_options(runner):
+        @click.command(context_settings=dict(ignore_unknown_options=True))
+        @click.argument("args", nargs=-1, type=click.UNPROCESSED)
+        @click.option("--verbose", "-v", count=True)
+        def cli(verbose, args):
+            click.echo(f"Verbosity: {verbose}")
+            click.echo(f"Args: {'|'.join(args)}")
+    
+        result = runner.invoke(cli, ["-foo", "-vvvvx", "--muhaha", "x", "y", "-x"])
+>       assert not result.exception
+E       assert not TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'")
+E        +  where TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'") = <Result TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'")>.exception
+
+tests/test_commands.py:545: AssertionError
+______________________ test_step_rejects_values_off_grid _______________________
+
+    def test_step_rejects_values_off_grid():
+        ty = click.IntRange(0, 100, step=5)
+>       with pytest.raises(click.BadParameter) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:14: Failed
+_________________________ test_step_grid_starts_at_min _________________________
+
+    def test_step_grid_starts_at_min():
+        ty = click.IntRange(min=1, step=2)
+        assert ty.convert("1", None, None) == 1
+        assert ty.convert("7", None, None) == 7
+>       with pytest.raises(click.BadParameter, match="is not a valid step of 2 from 1"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:23: Failed
+_________________________ test_step_grid_with_open_min _________________________
+
+    def test_step_grid_with_open_min():
+        ty = click.IntRange(min=0, min_open=True, step=3)
+        assert ty.convert("1", None, None) == 1
+        assert ty.convert("4", None, None) == 4
+>       with pytest.raises(click.BadParameter, match="from 1"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:31: Failed
+_______________________ test_step_without_min_uses_zero ________________________
+
+    def test_step_without_min_uses_zero():
+        ty = click.IntRange(max=100, step=10)
+        assert ty.convert("-20", None, None) == -20
+>       with pytest.raises(click.BadParameter, match="from 0"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests/test_harbor_feature.py:38: Failed
+__________________________ test_clamp_moves_onto_grid __________________________
+
+    def test_clamp_moves_onto_grid():
+        ty = click.IntRange(0, 10, step=3, clamp=True)
+>       assert ty.convert("50", None, None) == 9
+E       AssertionError: assert 10 == 9
+E        +  where 10 = convert('50', None, None)
+E        +    where convert = <IntRange 0<=x<=10, step 3 clamped>.convert
+
+tests/test_harbor_feature.py:50: AssertionError
+__________________________ test_step_in_help_and_cli ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fb64c481d30>
+
+    def test_step_in_help_and_cli(runner):
+        @click.command()
+        @click.option("--port", type=click.IntRange(8000, 8100, step=10), show_default=True)
+        def cli(port):
+            click.echo(port)
+    
+        result = runner.invoke(cli, ["--help"])
+        assert "8000<=x<=8100, step 10" in result.output
+    
+        result = runner.invoke(cli, ["--port", "8030"])
+        assert result.exit_code == 0
+        assert result.output == "8030\n"
+    
+        result = runner.invoke(cli, ["--port", "8035"])
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_harbor_feature.py:87: AssertionError
+________________________________ test_counting _________________________________
+
+runner = <click.testing.CliRunner object at 0x7fb64c26c8a0>
+
+    def test_counting(runner):
+        @click.command()
+        @click.option("-v", count=True, help="Verbosity", type=click.IntRange(0, 3))
+        def cli(v):
+            click.echo(f"verbosity={v:d}")
+    
+        result = runner.invoke(cli, ["-vvv"])
+>       assert not result.exception
+E       assert not TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'")
+E        +  where TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'") = <Result TypeError("unsupported operand type(s) for %: 'int' and 'NoneType'")>.exception
+
+tests/test_options.py:159: AssertionError
+____________________________ test_range[type0-3-3] _____________________________
+
+type = <IntRange 0<=x<=5>, value = '3', expect = 3
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange 0<=x<=5>, value = '3', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+____________________________ test_range[type1-5-5] _____________________________
+
+type = <IntRange x>=5>, value = '5', expect = 5
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x>=5>, value = '5', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+__________________________ test_range[type2-100-100] ___________________________
+
+type = <IntRange x>=5>, value = '100', expect = 100
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x>=5>, value = '100', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+____________________________ test_range[type3-5-5] _____________________________
+
+type = <IntRange x<=5>, value = '5', expect = 5
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x<=5>, value = '5', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+_________________________ test_range[type4--100--100] __________________________
+
+type = <IntRange x<=5>, value = '-100', expect = -100
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x<=5>, value = '-100', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+____________________________ test_range[type5--1-0] ____________________________
+
+type = <IntRange x>=0 clamped>, value = '-1', expect = 0
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x>=0 clamped>, value = '-1', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+>               rv -= (rv - base) % self.step
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:807: TypeError
+____________________________ test_range[type6-6-5] _____________________________
+
+type = <IntRange x<=5 clamped>, value = '6', expect = 5
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x<=5 clamped>, value = '6', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+>               rv -= (rv - base) % self.step
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:807: TypeError
+____________________________ test_range[type7-0-1] _____________________________
+
+type = <IntRange x>0 clamped>, value = '0', expect = 1
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x>0 clamped>, value = '0', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+>               rv -= (rv - base) % self.step
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:807: TypeError
+____________________________ test_range[type8-5-4] _____________________________
+
+type = <IntRange x<5 clamped>, value = '5', expect = 4
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "3", 3),
+            (click.IntRange(5), "5", 5),
+            (click.IntRange(5), "100", 100),
+            (click.IntRange(max=5), "5", 5),
+            (click.IntRange(max=5), "-100", -100),
+            (click.IntRange(0, clamp=True), "-1", 0),
+            (click.IntRange(max=5, clamp=True), "6", 5),
+            (click.IntRange(0, min_open=True, clamp=True), "0", 1),
+            (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_IntRange.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange x<5 clamped>, value = '5', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+>               rv -= (rv - base) % self.step
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:807: TypeError
+____________________ test_prompt_default_validated_by_type _____________________
+
+capfd = <_pytest.capture.CaptureFixture object at 0x7fb64669e8d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb646fabc40>
+
+    def test_prompt_default_validated_by_type(capfd, monkeypatch):
+        """An out-of-range default is rejected by the type's validation and
+        prompts again instead of being returned as-is."""
+        monkeypatch.setattr(sys, "stdin", StringIO("\n7\n"))
+>       value = click.prompt("value", default=100, type=click.IntRange(0, 10))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_utils/test_prompt.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/termui.py:272: in prompt
+    result = value_proc(value)
+             ^^^^^^^^^^^^^^^^^
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange 0<=x<=10>, value = '7', param = None, ctx = None
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for %: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+----------------------------- Captured stdout call -----------------------------
+value [100]: Error: 100 is not in the range 0<=x<=10.
+value [100]: 
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]
+FAILED tests/test_commands.py::test_unprocessed_options - assert not TypeErro...
+FAILED tests/test_harbor_feature.py::test_step_rejects_values_off_grid - Fail...
+FAILED tests/test_harbor_feature.py::test_step_grid_starts_at_min - Failed: D...
+FAILED tests/test_harbor_feature.py::test_step_grid_with_open_min - Failed: D...
+FAILED tests/test_harbor_feature.py::test_step_without_min_uses_zero - Failed...
+FAILED tests/test_harbor_feature.py::test_clamp_moves_onto_grid - AssertionEr...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - assert 0 == 2
+FAILED tests/test_options.py::test_counting - assert not TypeError("unsupport...
+FAILED tests/test_types/test_IntRange.py::test_range[type0-3-3] - TypeError: ...
+FAILED tests/test_types/test_IntRange.py::test_range[type1-5-5] - TypeError: ...
+FAILED tests/test_types/test_IntRange.py::test_range[type2-100-100] - TypeErr...
+FAILED tests/test_types/test_IntRange.py::test_range[type3-5-5] - TypeError: ...
+FAILED tests/test_types/test_IntRange.py::test_range[type4--100--100] - TypeE...
+FAILED tests/test_types/test_IntRange.py::test_range[type5--1-0] - TypeError:...
+FAILED tests/test_types/test_IntRange.py::test_range[type6-6-5] - TypeError: ...
+FAILED tests/test_types/test_IntRange.py::test_range[type7-0-1] - TypeError: ...
+FAILED tests/test_types/test_IntRange.py::test_range[type8-5-4] - TypeError: ...
+FAILED tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type
+19 failed, 2428 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.04s
+pytest exit code: 1

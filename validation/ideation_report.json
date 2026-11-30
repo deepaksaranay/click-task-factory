@@ -1,0 +1,102 @@
+{
+  "upstream_ref": "origin/main",
+  "candidates": 8,
+  "selected": [
+    {
+      "id": "click-duration-param-type",
+      "title": "Add a Duration parameter type",
+      "category": "new-param-type",
+      "target_module": "src/click/types.py",
+      "summary": "New click.Duration param type that parses human readable spans such as 1h30m, 45s or 250ms into datetime.timedelta, with optional inclusive min/max bounds and strict unit ordering.",
+      "new_symbols": [
+        "Duration",
+        "DurationInfoDict"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "click-command-aliases",
+      "title": "Command aliases for groups",
+      "category": "command-dispatch",
+      "target_module": "src/click/core.py",
+      "summary": "Commands accept aliases; groups resolve aliases to the primary command, report the primary name as invoked_subcommand, reject conflicting aliases and list aliases in help.",
+      "new_symbols": [
+        "_resolve_alias"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "click-prompt-max-attempts",
+      "title": "Limit invalid answers in prompt",
+      "category": "interactive-io",
+      "target_module": "src/click/termui.py",
+      "summary": "click.prompt gains max_attempts; after N invalid conversions or confirmation mismatches it prints an error and raises Abort. Options expose it as prompt_max_attempts.",
+      "new_symbols": [
+        "max_attempts",
+        "prompt_max_attempts"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "click-mutually-exclusive-params",
+      "title": "Mutually exclusive parameters",
+      "category": "command-validation",
+      "target_module": "src/click/core.py",
+      "summary": "Commands declare groups of parameter names of which at most one may be given on the command line or via environment variables; violations raise a UsageError listing the options.",
+      "new_symbols": [
+        "mutually_exclusive",
+        "_check_mutually_exclusive"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "click-intrange-step",
+      "title": "Add a step grid to IntRange",
+      "category": "param-type-behaviour",
+      "target_module": "src/click/types.py",
+      "summary": "IntRange gains a step keyword so values must land on a grid that starts at the lower bound; clamping moves values inwards onto the grid and help text shows the step.",
+      "new_symbols": [
+        "_step_base"
+      ],
+      "difficulty": "medium"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "click-choice-case-insensitive",
+      "title": "Case-insensitive Choice matching",
+      "category": "param-type-behaviour",
+      "target_module": "src/click/types.py",
+      "summary": "Allow Choice to match values regardless of case through a case_sensitive flag.",
+      "new_symbols": [
+        "case_sensitive"
+      ],
+      "difficulty": "easy",
+      "rejected_because": "'case_sensitive' already exists at base commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/types.py:334:        case_sensitive: bool"
+    },
+    {
+      "id": "click-progressbar-eta",
+      "title": "Fix progress bar ETA when length changes",
+      "category": "output-styling",
+      "target_module": "src/click/_termui_impl.py",
+      "summary": "Fix a bug where the ETA is wrong after the length is updated mid-iteration.",
+      "new_symbols": [
+        "eta_reset"
+      ],
+      "difficulty": "easy",
+      "rejected_because": "out of scope (mentions 'Fix')"
+    },
+    {
+      "id": "click-intrange-multiple-of",
+      "title": "IntRange multiple_of grid for integer range values",
+      "category": "param-type-behaviour",
+      "target_module": "src/click/types.py",
+      "summary": "IntRange gains a multiple_of keyword so integer range values must land on a step grid from the lower bound; clamping moves values onto the grid and the step is shown in help.",
+      "new_symbols": [
+        "multiple_of"
+      ],
+      "difficulty": "medium",
+      "rejected_because": "too similar to selected idea (cosine 0.61)"
+    }
+  ]
+}

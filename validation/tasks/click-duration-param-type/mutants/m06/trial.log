@@ -1,0 +1,40 @@
+Applied reference solution for click-duration-param-type
+
+tests/test_harbor_feature.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:690: in convert
+    self.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, message = '0:01:00 is not in the range 0:01:00<=x<=0:01:00.'
+param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: 0:01:00 is not in the range 0:01:00<=x<=0:01:00.
+
+src/click/types.py:224: BadParameter
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_bounds - click.exceptions....
+FAILED tests/test_harbor_feature.py::test_duration_equal_bounds_allowed - cli...
+2 failed, 2462 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.05s
+pytest exit code: 1
+{
+  "reward": 0.9333333333333333,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 28,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_bounds",
+    "tests/test_harbor_feature.py::test_duration_equal_bounds_allowed"
+  ]
+}

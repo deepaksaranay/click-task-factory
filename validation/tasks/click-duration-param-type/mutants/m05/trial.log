@@ -1,0 +1,49 @@
+Applied reference solution for click-duration-param-type
+
+        @click.option("--timeout", type=click.Duration())
+        def cli(timeout):
+            pass
+    
+        result = runner.invoke(cli, ["--timeout", "soon"])
+        assert result.exit_code == 2
+>       assert "'soon' is not a valid duration." in result.output
+E       assert "'soon' is not a valid duration." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--timeout': 'soon' is a valid duration.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--timeout': 'soon' is a valid duration.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[abc]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h1h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[30m1h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1 h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h 30m]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[-5]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[5x]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1.h]
+FAILED tests/test_harbor_feature.py::test_duration_invalid_on_command_line - ...
+11 failed, 2453 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.36s
+pytest exit code: 1
+{
+  "reward": 0.6333333333333333,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 19,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_invalid_on_command_line",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[-5]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1 h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1.h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h 30m]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h1h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[30m1h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[5x]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[abc]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[h]"
+  ]
+}

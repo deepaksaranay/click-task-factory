@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_info_dict.py ___________________
+tests/test_info_dict.py:68: in <module>
+    click.Command("hello", params=[NUMBER_OPTION[0]]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1082: in __init__
+    self.aliases: list[str] = list(aliases and ())
+                              ^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not iterable
+=========================== short test summary info ============================
+ERROR tests/test_info_dict.py - TypeError: 'NoneType' object is not iterable
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 2.30s
+pytest exit code: 2

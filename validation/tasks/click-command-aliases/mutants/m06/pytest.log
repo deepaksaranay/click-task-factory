@@ -1,0 +1,2792 @@
+........................................................................ [  2%]
+..........................................FF.................FFF........ [  5%]
+........................................................................ [  8%]
+..F..............F..FFFF..F.FFFFx..F.......FFF.F..F.FF.................F [ 11%]
+.....F.........................................................F....F... [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+.................................FFFF...F...F........FF................. [ 23%]
+......F................................................................. [ 26%]
+.FF....F..FFFFFF......................FF.FF........................FF... [ 29%]
+.................F...................................................... [ 32%]
+........................................................................ [ 34%]
+............................................F........................... [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+......................................................FFFFF.FFFF........ [ 58%]
+..........FF.....FFFFFFFFF.FFF.......................................... [ 61%]
+...............................................sssssssssssssssssssss.... [ 64%]
+..............ss........................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..................s..................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_subcommand_help _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e887408a0>
+
+    def test_subcommand_help(runner):
+        @click.group()
+        @click.argument("name")
+        @click.argument("val")
+        @click.option("--opt")
+        @click.pass_context
+        def cli(ctx, name, val, opt):
+            ctx.obj = dict(name=name, val=val)
+    
+        @cli.command()
+        @click.pass_obj
+        def cmd(obj):
+            click.echo(f"CMD for {obj['name']} with value {obj['val']}")
+    
+        result = runner.invoke(cli, ["foo", "bar", "cmd", "--help"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_arguments.py:732: AssertionError
+_________________________ test_nested_subcommand_help __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8322bee0>
+
+    def test_nested_subcommand_help(runner):
+        @click.group()
+        @click.argument("arg1")
+        @click.option("--opt1")
+        def cli(arg1, opt1):
+            pass
+    
+        @cli.group()
+        @click.argument("arg2")
+        @click.option("--opt2")
+        def cmd(arg2, opt2):
+            pass
+    
+        @cmd.command()
+        def subcmd():
+            click.echo("subcommand")
+    
+        result = runner.invoke(cli, ["arg1", "cmd", "arg2", "subcmd", "--help"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_arguments.py:754: AssertionError
+_______________________________ test_basic_group _______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e88704750>
+
+    def test_basic_group(runner):
+        @click.group()
+        def cli():
+            """This is the root."""
+            click.echo("ROOT EXECUTED")
+    
+        @cli.command()
+        def subcommand():
+            """This is a subcommand."""
+            click.echo("SUBCOMMAND EXECUTED")
+    
+        result = runner.invoke(cli, ["--help"])
+        assert not result.exception
+        assert "COMMAND [ARGS]..." in result.output
+        assert "This is the root" in result.output
+>       assert "This is a subcommand." in result.output
+E       AssertionError: assert 'This is a subcommand.' in 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\n  This is the root.\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\n  This is the root.\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_basic.py:152: AssertionError
+___________________________ test_group_commands_dict ___________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d0b070>
+
+    def test_group_commands_dict(runner):
+        """A Group can be built with a dict of commands."""
+    
+        @click.command()
+        def sub():
+            click.echo("sub", nl=False)
+    
+        cli = click.Group(commands={"other": sub})
+        result = runner.invoke(cli, ["other"])
+>       assert result.output == "sub"
+E       assert "Usage: root ...an 'other'?\n" == 'sub'
+E         
+E         - sub
+E         + Usage: root [OPTIONS] COMMAND [ARGS]...
+E         + Try 'root --help' for help.
+E         + 
+E         + Error: No such command 'other'. Did you mean 'other'?
+
+tests/test_basic.py:172: AssertionError
+_____________________________ test_group_from_list _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d0ad60>
+
+    def test_group_from_list(runner):
+        """A Group can be built with a list of commands."""
+    
+        @click.command()
+        def sub():
+            click.echo("sub", nl=False)
+    
+        cli = click.Group(commands=[sub])
+        result = runner.invoke(cli, ["sub"])
+>       assert result.output == "sub"
+E       assert "Usage: root ...mean 'sub'?\n" == 'sub'
+E         
+E         - sub
+E         + Usage: root [OPTIONS] COMMAND [ARGS]...
+E         + Try 'root --help' for help.
+E         + 
+E         + Error: No such command 'sub'. Did you mean 'sub'?
+
+tests/test_basic.py:184: AssertionError
+______________________________ test_summary_line _______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882c4360>
+
+    def test_summary_line(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def cmd():
+            """
+            Summary line without period
+    
+            Here is a sentence. And here too.
+            """
+            pass
+    
+        result = runner.invoke(cli, ["--help"])
+>       assert "Summary line without period" in result.output
+E       AssertionError: assert 'Summary line without period' in 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_basic.py:834: AssertionError
+_____________________________ test_basic_chaining ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8829cf30>
+
+    def test_basic_chaining(runner):
+        @click.group(chain=True)
+        def cli():
+            pass
+    
+        @cli.command("sdist")
+        def sdist():
+            click.echo("sdist called")
+    
+        @cli.command("bdist")
+        def bdist():
+            click.echo("bdist called")
+    
+        result = runner.invoke(cli, ["bdist", "sdist", "bdist"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:29: AssertionError
+_____________________ test_chaining_help[args2-SDIST HELP] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882c5710>
+args = ['sdist', '--help'], expect = 'SDIST HELP'
+
+    @pytest.mark.parametrize(
+        ("args", "expect"),
+        [
+            (["--help"], "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."),
+            (["--help"], "ROOT HELP"),
+            (["sdist", "--help"], "SDIST HELP"),
+            (["bdist", "--help"], "BDIST HELP"),
+            (["bdist", "sdist", "--help"], "SDIST HELP"),
+        ],
+    )
+    def test_chaining_help(runner, args, expect):
+        @click.group(chain=True)
+        def cli():
+            """ROOT HELP"""
+            pass
+    
+        @cli.command("sdist")
+        def sdist():
+            """SDIST HELP"""
+            click.echo("sdist called")
+    
+        @cli.command("bdist")
+        def bdist():
+            """BDIST HELP"""
+            click.echo("bdist called")
+    
+        result = runner.invoke(cli, args)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:64: AssertionError
+_____________________ test_chaining_help[args3-BDIST HELP] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8829e890>
+args = ['bdist', '--help'], expect = 'BDIST HELP'
+
+    @pytest.mark.parametrize(
+        ("args", "expect"),
+        [
+            (["--help"], "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."),
+            (["--help"], "ROOT HELP"),
+            (["sdist", "--help"], "SDIST HELP"),
+            (["bdist", "--help"], "BDIST HELP"),
+            (["bdist", "sdist", "--help"], "SDIST HELP"),
+        ],
+    )
+    def test_chaining_help(runner, args, expect):
+        @click.group(chain=True)
+        def cli():
+            """ROOT HELP"""
+            pass
+    
+        @cli.command("sdist")
+        def sdist():
+            """SDIST HELP"""
+            click.echo("sdist called")
+    
+        @cli.command("bdist")
+        def bdist():
+            """BDIST HELP"""
+            click.echo("bdist called")
+    
+        result = runner.invoke(cli, args)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:64: AssertionError
+_____________________ test_chaining_help[args4-SDIST HELP] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d09390>
+args = ['bdist', 'sdist', '--help'], expect = 'SDIST HELP'
+
+    @pytest.mark.parametrize(
+        ("args", "expect"),
+        [
+            (["--help"], "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."),
+            (["--help"], "ROOT HELP"),
+            (["sdist", "--help"], "SDIST HELP"),
+            (["bdist", "--help"], "BDIST HELP"),
+            (["bdist", "sdist", "--help"], "SDIST HELP"),
+        ],
+    )
+    def test_chaining_help(runner, args, expect):
+        @click.group(chain=True)
+        def cli():
+            """ROOT HELP"""
+            pass
+    
+        @cli.command("sdist")
+        def sdist():
+            """SDIST HELP"""
+            click.echo("sdist called")
+    
+        @cli.command("bdist")
+        def bdist():
+            """BDIST HELP"""
+            click.echo("bdist called")
+    
+        result = runner.invoke(cli, args)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:64: AssertionError
+__________________________ test_chaining_with_options __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d0a820>
+
+    def test_chaining_with_options(runner):
+        @click.group(chain=True)
+        def cli():
+            pass
+    
+        @cli.command("sdist")
+        @click.option("--format")
+        def sdist(format):
+            click.echo(f"sdist called {format}")
+    
+        @cli.command("bdist")
+        @click.option("--format")
+        def bdist(format):
+            click.echo(f"bdist called {format}")
+    
+        result = runner.invoke(cli, ["bdist", "--format=1", "sdist", "--format=2"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:84: AssertionError
+_________________________ test_chaining_with_arguments _________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d09cc0>
+
+    def test_chaining_with_arguments(runner):
+        @click.group(chain=True)
+        def cli():
+            pass
+    
+        @cli.command("sdist")
+        @click.argument("format")
+        def sdist(format):
+            click.echo(f"sdist called {format}")
+    
+        @cli.command("bdist")
+        @click.argument("format")
+        def bdist(format):
+            click.echo(f"bdist called {format}")
+    
+        result = runner.invoke(cli, ["bdist", "1", "sdist", "2"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:123: AssertionError
+___________________ test_pipeline[args1-foo \n bar-expect1] ____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d0a5f0>
+args = ['-f', '-', 'strip'], input = 'foo \n bar', expect = ['foo', 'bar']
+
+    @pytest.mark.parametrize(
+        ("args", "input", "expect"),
+        [
+            (["-f", "-"], "foo\nbar", ["foo", "bar"]),
+            (["-f", "-", "strip"], "foo \n bar", ["foo", "bar"]),
+            (["-f", "-", "strip", "uppercase"], "foo \n bar", ["FOO", "BAR"]),
+        ],
+    )
+    def test_pipeline(runner, args, input, expect):
+        @click.group(chain=True, invoke_without_command=True)
+        @click.option("-f", type=click.File("r"))
+        def cli(f):
+            pass
+    
+        @cli.result_callback()
+        def process_pipeline(processors, f):
+            iterator = (x.rstrip("\r\n") for x in f)
+            for processor in processors:
+                iterator = processor(iterator)
+            for item in iterator:
+                click.echo(item)
+    
+        @cli.command("uppercase")
+        def make_uppercase():
+            def processor(iterator):
+                for line in iterator:
+                    yield line.upper()
+    
+            return processor
+    
+        @cli.command("strip")
+        def make_strip():
+            def processor(iterator):
+                for line in iterator:
+                    yield line.strip()
+    
+            return processor
+    
+        result = runner.invoke(cli, args, input=input)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:166: AssertionError
+___________________ test_pipeline[args2-foo \n bar-expect2] ____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d09780>
+args = ['-f', '-', 'strip', 'uppercase'], input = 'foo \n bar'
+expect = ['FOO', 'BAR']
+
+    @pytest.mark.parametrize(
+        ("args", "input", "expect"),
+        [
+            (["-f", "-"], "foo\nbar", ["foo", "bar"]),
+            (["-f", "-", "strip"], "foo \n bar", ["foo", "bar"]),
+            (["-f", "-", "strip", "uppercase"], "foo \n bar", ["FOO", "BAR"]),
+        ],
+    )
+    def test_pipeline(runner, args, input, expect):
+        @click.group(chain=True, invoke_without_command=True)
+        @click.option("-f", type=click.File("r"))
+        def cli(f):
+            pass
+    
+        @cli.result_callback()
+        def process_pipeline(processors, f):
+            iterator = (x.rstrip("\r\n") for x in f)
+            for processor in processors:
+                iterator = processor(iterator)
+            for item in iterator:
+                click.echo(item)
+    
+        @cli.command("uppercase")
+        def make_uppercase():
+            def processor(iterator):
+                for line in iterator:
+                    yield line.upper()
+    
+            return processor
+    
+        @cli.command("strip")
+        def make_strip():
+            def processor(iterator):
+                for line in iterator:
+                    yield line.strip()
+    
+            return processor
+    
+        result = runner.invoke(cli, args, input=input)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:166: AssertionError
+_____________________________ test_args_and_chain ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d09860>
+
+    def test_args_and_chain(runner):
+        @click.group(chain=True)
+        def cli():
+            debug()
+    
+        @cli.command()
+        def a():
+            debug()
+    
+        @cli.command()
+        def b():
+            debug()
+    
+        @cli.command()
+        def c():
+            debug()
+    
+        result = runner.invoke(cli, ["a", "b", "c"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:188: AssertionError
+___________________________ test_group_arg_behavior ____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d09b70>
+
+    def test_group_arg_behavior(runner):
+        with pytest.raises(RuntimeError):
+    
+            @click.group(chain=True)
+            @click.argument("forbidden", required=False)
+            def bad_cli():
+                pass
+    
+        with pytest.raises(RuntimeError):
+    
+            @click.group(chain=True)
+            @click.argument("forbidden", nargs=-1)
+            def bad_cli2():
+                pass
+    
+        @click.group(chain=True)
+        @click.argument("arg")
+        def cli(arg):
+            click.echo(f"cli:{arg}")
+    
+        @cli.command()
+        def a():
+            click.echo("a")
+    
+        result = runner.invoke(cli, ["foo", "a"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_chain.py:217: AssertionError
+_____________________________ test_group_no_parens _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3de10>
+
+    def test_group_no_parens(runner):
+        @click.group
+        def grp():
+            click.echo("grp1")
+    
+        @grp.command
+        def cmd1():
+            click.echo("cmd1")
+    
+        @grp.group
+        def grp2():
+            click.echo("grp2")
+    
+        @grp2.command
+        def cmd2():
+            click.echo("cmd2")
+    
+        result = runner.invoke(grp, ["cmd1"])
+>       assert result.exception is None
+E       assert SystemExit(2) is None
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_command_decorators.py:54: AssertionError
+__________________________ test_other_command_forward __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3e0b0>
+
+    def test_other_command_forward(runner):
+        cli = click.Group()
+    
+        @cli.command()
+        @click.option("--count", default=1)
+        def test(count):
+            click.echo(f"Count: {count:d}")
+    
+        @cli.command()
+        @click.option("--count", default=1)
+        @click.pass_context
+        def dist(ctx, count):
+            ctx.forward(test)
+            ctx.invoke(test, count=42)
+    
+        result = runner.invoke(cli, ["dist"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:40: AssertionError
+______________________ test_forwarded_params_consistency _______________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3fbd0>
+
+    def test_forwarded_params_consistency(runner):
+        cli = click.Group()
+    
+        @cli.command()
+        @click.option("-a")
+        @click.pass_context
+        def first(ctx, **kwargs):
+            click.echo(f"{ctx.params}")
+    
+        @cli.command()
+        @click.option("-a")
+        @click.option("-b")
+        @click.pass_context
+        def second(ctx, **kwargs):
+            click.echo(f"{ctx.params}")
+            ctx.forward(first)
+    
+        result = runner.invoke(cli, ["second", "-a", "foo", "-b", "bar"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:62: AssertionError
+_____________________________ test_auto_shorthelp ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3fc40>
+
+    def test_auto_shorthelp(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def short():
+            """This is a short text."""
+    
+        @cli.command()
+        def special_chars():
+            """Login and store the token in ~/.netrc."""
+    
+        @cli.command()
+        def long():
+            """This is a long text that is too long to show as short help
+            and will be truncated instead."""
+    
+        result = runner.invoke(cli, ["--help"])
+>       assert (
+            re.search(
+                r"Commands:\n\s+"
+                r"long\s+This is a long text that is too long to show as short help"
+                r"\.\.\.\n\s+"
+                r"short\s+This is a short text\.\n\s+"
+                r"special-chars\s+Login and store the token in ~/.netrc\.\s*",
+                result.output,
+            )
+            is not None
+        )
+E       AssertionError: assert None is not None
+E        +  where None = <function search at 0x7f8e894871a0>('Commands:\\n\\s+long\\s+This is a long text that is too long to show as short help\\.\\.\\.\\n\\s+short\\s+This is a short text\\.\\n\\s+special-chars\\s+Login and store the token in ~/.netrc\\.\\s*', 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n')
+E        +    where <function search at 0x7f8e894871a0> = re.search
+E        +    and   'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_commands.py:85: AssertionError
+______________________________ test_default_maps _______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3faf0>
+
+    def test_default_maps(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--name", default="normal")
+        def foo(name):
+            click.echo(name)
+    
+        result = runner.invoke(cli, ["foo"], default_map={"foo": {"name": "changed"}})
+    
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:116: AssertionError
+________________ test_group_with_args[args2-0-obj=obj1\nmove\n] ________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3ff50>
+args = ['obj1', 'move'], exit_code = 0, expect = 'obj=obj1\nmove\n'
+
+    @pytest.mark.parametrize(
+        ("args", "exit_code", "expect"),
+        [
+            (["obj1"], 2, "Error: Missing command."),
+            (["obj1", "--help"], 0, "Show this message and exit."),
+            (["obj1", "move"], 0, "obj=obj1\nmove\n"),
+            ([], 2, "Show this message and exit."),
+        ],
+    )
+    def test_group_with_args(runner, args, exit_code, expect):
+        @click.group()
+        @click.argument("obj")
+        def cli(obj):
+            click.echo(f"obj={obj}")
+    
+        @cli.command()
+        def move():
+            click.echo("move")
+    
+        result = runner.invoke(cli, args)
+>       assert result.exit_code == exit_code
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_commands.py:140: AssertionError
+______________________________ test_custom_parser ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3fcb0>
+
+    def test_custom_parser(runner):
+        import optparse
+    
+        @click.group()
+        def cli():
+            pass
+    
+        class OptParseCommand(click.Command):
+            def __init__(self, name, parser, callback):
+                super().__init__(name)
+                self.parser = parser
+                self.callback = callback
+    
+            def parse_args(self, ctx, args):
+                try:
+                    opts, args = parser.parse_args(args)
+                except Exception as e:
+                    ctx.fail(str(e))
+                ctx.args = args
+                ctx.params = vars(opts)
+    
+            def get_usage(self, ctx):
+                return self.parser.get_usage()
+    
+            def get_help(self, ctx):
+                return self.parser.format_help()
+    
+            def invoke(self, ctx):
+                ctx.invoke(self.callback, ctx.args, **ctx.params)
+    
+        parser = optparse.OptionParser(usage="Usage: foo test [OPTIONS]")
+        parser.add_option(
+            "-f", "--file", dest="filename", help="write report to FILE", metavar="FILE"
+        )
+        parser.add_option(
+            "-q",
+            "--quiet",
+            action="store_false",
+            dest="verbose",
+            default=True,
+            help="don't print status messages to stdout",
+        )
+    
+        def test_callback(args, filename, verbose):
+            click.echo(" ".join(args))
+            click.echo(filename)
+            click.echo(verbose)
+    
+        cli.add_command(OptParseCommand("test", parser, test_callback))
+    
+        result = runner.invoke(cli, ["test", "-f", "f.txt", "-q", "q1.txt", "q2.txt"])
+>       assert result.exception is None
+E       assert SystemExit(2) is None
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:195: AssertionError
+___________________________ test_object_propagation ____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3fd90>
+
+    def test_object_propagation(runner):
+        for chain in False, True:
+    
+            @click.group(chain=chain)
+            @click.option("--debug/--no-debug", default=False)
+            @click.pass_context
+            def cli(ctx, debug):
+                if ctx.obj is None:
+                    ctx.obj = {}
+                ctx.obj["DEBUG"] = debug
+    
+            @cli.command()
+            @click.pass_context
+            def sync(ctx):
+                click.echo(f"Debug is {'on' if ctx.obj['DEBUG'] else 'off'}")
+    
+            result = runner.invoke(cli, ["sync"])
+>           assert result.exception is None
+E           assert SystemExit(2) is None
+E            +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:227: AssertionError
+___________________________ test_invoked_subcommand ____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8879e510>
+
+    def test_invoked_subcommand(runner):
+        @click.group(invoke_without_command=True)
+        @click.pass_context
+        def cli(ctx):
+            if ctx.invoked_subcommand is None:
+                click.echo("no subcommand, use default")
+                ctx.invoke(sync)
+            else:
+                click.echo("invoke subcommand")
+    
+        @cli.command()
+        def sync():
+            click.echo("in subcommand")
+    
+        result = runner.invoke(cli, ["sync"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_commands.py:294: AssertionError
+_________________________ test_group_add_command_name __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8879ee40>
+
+    def test_group_add_command_name(runner):
+        cli = click.Group("cli")
+        cmd = click.Command("a", params=[click.Option(["-x"], required=True)])
+        cli.add_command(cmd, "b")
+        # Check that the command is accessed through the registered name,
+        # not the original name.
+        result = runner.invoke(cli, ["b"], default_map={"b": {"x": 3}})
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_commands.py:356: AssertionError
+_________________ test_deprecated_help_text_is_not_translated __________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8827ab30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8e82c49c10>
+
+    def test_deprecated_help_text_is_not_translated(runner, monkeypatch):
+        """Only the label goes through ``gettext``. A command's help text is
+        application data, and a command that is not deprecated never translates it.
+        """
+        monkeypatch.setattr(click.core, "_", lambda message: message.upper())
+    
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command(deprecated="REASON", help="sub help")
+        def sub():
+            pass
+    
+        # Long help, from ``format_help_text``.
+        assert "sub help (DEPRECATED: REASON)" in runner.invoke(sub, ["--help"]).output
+        # Short help in the command listing, from ``get_short_help_str``.
+>       assert "sub help (DEPRECATED: REASON)" in runner.invoke(cli, ["--help"]).output
+E       AssertionError: assert 'sub help (DEPRECATED: REASON)' in 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOPTIONS:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOPTIONS:\n  --help  Show this message and exit.\n' = <Result okay>.output
+E        +    where <Result okay> = invoke(<Group cli>, ['--help'])
+E        +      where invoke = <click.testing.CliRunner object at 0x7f8e8827ab30>.invoke
+
+tests/test_commands.py:599: AssertionError
+_______________ test_group_invoke_collects_used_option_prefixes ________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82d3fee0>
+
+    def test_group_invoke_collects_used_option_prefixes(runner):
+        opt_prefixes = set()
+    
+        @click.group()
+        @click.option("~t", is_flag=True)
+        def group(t):
+            pass
+    
+        @group.command()
+        @click.option("+p", is_flag=True)
+        @click.pass_context
+        def command1(ctx, p):
+            nonlocal opt_prefixes
+            opt_prefixes = ctx._opt_prefixes
+    
+        @group.command()
+        @click.option("!e", is_flag=True)
+        def command2(e):
+            pass
+    
+        runner.invoke(group, ["command1"])
+>       assert opt_prefixes == {"-", "--", "~", "+"}
+E       AssertionError: assert set() == {'+', '-', '--', '~'}
+E         
+E         Extra items in the right set:
+E         '~'
+E         '-'
+E         '--'
+E         '+'
+E         Use -v to get more diff
+
+tests/test_commands.py:671: AssertionError
+_________________________ test_ensure_context_objects __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e883800c0>
+
+    def test_ensure_context_objects(runner):
+        class Foo:
+            def __init__(self):
+                self.title = "default"
+    
+        pass_foo = click.make_pass_decorator(Foo, ensure=True)
+    
+        @click.group()
+        @pass_foo
+        def cli(foo):
+            pass
+    
+        @cli.command()
+        @pass_foo
+        def test(foo):
+            click.echo(foo.title)
+    
+        result = runner.invoke(cli, ["test"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:35: AssertionError
+___________________________ test_get_context_objects ___________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882e0bb0>
+
+    def test_get_context_objects(runner):
+        class Foo:
+            def __init__(self):
+                self.title = "default"
+    
+        pass_foo = click.make_pass_decorator(Foo, ensure=True)
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = Foo()
+            ctx.obj.title = "test"
+    
+        @cli.command()
+        @pass_foo
+        def test(foo):
+            click.echo(foo.title)
+    
+        result = runner.invoke(cli, ["test"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:58: AssertionError
+_____________________ test_get_context_objects_no_ensuring _____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8827a350>
+
+    def test_get_context_objects_no_ensuring(runner):
+        class Foo:
+            def __init__(self):
+                self.title = "default"
+    
+        pass_foo = click.make_pass_decorator(Foo)
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = Foo()
+            ctx.obj.title = "test"
+    
+        @cli.command()
+        @pass_foo
+        def test(foo):
+            click.echo(foo.title)
+    
+        result = runner.invoke(cli, ["test"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:81: AssertionError
+_______________________ test_get_context_objects_missing _______________________
+
+runner = <click.testing.CliRunner object at 0x7f8e88279e10>
+
+    def test_get_context_objects_missing(runner):
+        class Foo:
+            pass
+    
+        pass_foo = click.make_pass_decorator(Foo)
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            pass
+    
+        @cli.command()
+        @pass_foo
+        def test(foo):
+            click.echo(foo.title)
+    
+        result = runner.invoke(cli, ["test"])
+        assert result.exception is not None
+>       assert isinstance(result.exception, RuntimeError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), RuntimeError)
+E        +    where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:103: AssertionError
+________________________ test_make_pass_meta_decorator _________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882782f0>
+
+    def test_make_pass_meta_decorator(runner):
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.meta["value"] = "good"
+    
+        @cli.command()
+        @pass_meta_key("value")
+        def show(value):
+            return value
+    
+        result = runner.invoke(cli, ["show"], standalone_mode=False)
+>       assert result.return_value == "good"
+E       assert None == 'good'
+E        +  where None = <Result NoSuchCommand("No such command 'show'.")>.return_value
+
+tests/test_context.py:174: AssertionError
+________________________________ test_pass_obj _________________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e885c4ad0>
+
+    def test_pass_obj(runner):
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = "test"
+    
+        @cli.command()
+        @click.pass_obj
+        def test(obj):
+            click.echo(obj)
+    
+        result = runner.invoke(cli, ["test"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:330: AssertionError
+________________________ test_make_pass_decorator_args _________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e885c5710>
+
+    def test_make_pass_decorator_args(runner):
+        """
+        Test to check that make_pass_decorator doesn't consume arguments based on
+        invocation order.
+        """
+    
+        class Foo:
+            title = "foocmd"
+    
+        pass_foo = click.make_pass_decorator(Foo)
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = Foo()
+    
+        @cli.command()
+        @click.pass_context
+        @pass_foo
+        def test1(foo, ctx):
+            click.echo(foo.title)
+    
+        @cli.command()
+        @pass_foo
+        @click.pass_context
+        def test2(ctx, foo):
+            click.echo(foo.title)
+    
+        result = runner.invoke(cli, ["test1"])
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_context.py:690: AssertionError
+_____________________ test_propagate_show_default_setting ______________________
+
+runner = <click.testing.CliRunner object at 0x7f8e88279390>
+
+    def test_propagate_show_default_setting(runner):
+        """A context's ``show_default`` setting defaults to the value from
+        the parent context.
+        """
+        group = click.Group(
+            commands={
+                "sub": click.Command("sub", params=[click.Option(["-a"], default="a")]),
+            },
+            context_settings={"show_default": True},
+        )
+        result = runner.invoke(group, ["sub", "--help"])
+>       assert "[default: a]" in result.output
+E       assert '[default: a]' in "Usage: root [OPTIONS] COMMAND [ARGS]...\nTry 'root --help' for help.\n\nError: No such command 'sub'. Did you mean 'sub'?\n"
+E        +  where "Usage: root [OPTIONS] COMMAND [ARGS]...\nTry 'root --help' for help.\n\nError: No such command 'sub'. Did you mean 'sub'?\n" = <Result SystemExit(2)>.output
+
+tests/test_context.py:709: AssertionError
+____________________________ test_flag_default_map _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8879cad0>
+
+    def test_flag_default_map(runner):
+        """test flag with default map"""
+    
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--name/--no-name", is_flag=True, show_default=True, help="name flag")
+        def foo(name):
+            click.echo(name)
+    
+        result = runner.invoke(cli, ["foo"])
+>       assert "False" in result.output
+E       assert 'False' in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'foo'. Did you mean 'foo'?\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'foo'. Did you mean 'foo'?\n" = <Result SystemExit(2)>.output
+
+tests/test_defaults.py:123: AssertionError
+______________________ test_wrapping_long_options_strings ______________________
+
+runner = <click.testing.CliRunner object at 0x7f8e8849ecf0>
+
+    def test_wrapping_long_options_strings(runner):
+        @click.group()
+        def cli():
+            """Top level command"""
+    
+        @cli.group()
+        def a_very_long():
+            """Second level"""
+    
+        @a_very_long.command()
+        @click.argument("first")
+        @click.argument("second")
+        @click.argument("third")
+        @click.argument("fourth")
+        @click.argument("fifth")
+        @click.argument("sixth")
+        def command():
+            """A command."""
+    
+        # 54 is chosen as a length where the second line is one character
+        # longer than the maximum length.
+        result = runner.invoke(cli, ["a-very-long", "command", "--help"], terminal_width=54)
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_formatting.py:77: AssertionError
+_______________________ test_wrapping_long_command_name ________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e885c44b0>
+
+    def test_wrapping_long_command_name(runner):
+        @click.group()
+        def cli():
+            """Top level command"""
+    
+        @cli.group()
+        def a_very_very_very_long():
+            """Second level"""
+    
+        @a_very_very_very_long.command()
+        @click.argument("first")
+        @click.argument("second")
+        @click.argument("third")
+        @click.argument("fourth")
+        @click.argument("fifth")
+        @click.argument("sixth")
+        def command():
+            """A command."""
+    
+        result = runner.invoke(
+            cli, ["a-very-very-very-long", "command", "--help"], terminal_width=54
+        )
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_formatting.py:112: AssertionError
+______________________ test_formatting_usage_error_nested ______________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882798d0>
+
+    def test_formatting_usage_error_nested(runner):
+        @click.group()
+        def cmd():
+            pass
+    
+        @cmd.command()
+        @click.argument("bar")
+        def foo(bar):
+            click.echo(f"foo:{bar}")
+    
+        result = runner.invoke(cmd, ["foo"])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd foo [OPTIONS] BAR",
+            "Try 'cmd foo --help' for help.",
+            "",
+            "Error: Missing argument 'BAR'.",
+        ]
+E       assert ['Usage: cmd ... mean 'foo'?"] == ['Usage: cmd ...ument 'BAR'."]
+E         
+E         At index 0 diff: 'Usage: cmd [OPTIONS] COMMAND [ARGS]...' != 'Usage: cmd foo [OPTIONS] BAR'
+E         Use -v to get more diff
+
+tests/test_formatting.py:212: AssertionError
+_ test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.] _
+
+runner = <click.testing.CliRunner object at 0x7f8e88279390>
+help_names = ['-h', '--help'], extra_options = []
+expected_hint = "Try 'cli foo --help' for help."
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+_ test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.] _
+
+runner = <click.testing.CliRunner object at 0x7f8e8827bd20>
+help_names = ['-h', '--help']
+extra_options = [<function option.<locals>.decorator at 0x7f8e88898400>]
+expected_hint = "Try 'cli foo --help' for help."
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+_ test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.] _
+
+runner = <click.testing.CliRunner object at 0x7f8e8827b700>
+help_names = ['-h', '--help']
+extra_options = [<function option.<locals>.decorator at 0x7f8e888984a0>]
+expected_hint = "Try 'cli foo -h' for help."
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+____ test_formatting_usage_error_help_hint[help_names3-extra_options3-None] ____
+
+runner = <click.testing.CliRunner object at 0x7f8e88479e10>
+help_names = ['-h', '--help']
+extra_options = [<function option.<locals>.decorator at 0x7f8e88898540>, <function option.<locals>.decorator at 0x7f8e888985e0>]
+expected_hint = None
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+_ test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.] _
+
+runner = <click.testing.CliRunner object at 0x7f8e82c2b930>
+help_names = ['--man'], extra_options = []
+expected_hint = "Try 'cli foo --man' for help."
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+_ test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.] _
+
+runner = <click.testing.CliRunner object at 0x7f8e82c2bb60>
+help_names = ['-h', '--help', '--info']
+extra_options = [<function option.<locals>.decorator at 0x7f8e88898680>]
+expected_hint = "Try 'cli foo --help' for help."
+
+    @pytest.mark.parametrize(
+        ("help_names", "extra_options", "expected_hint"),
+        [
+            # No shadowing, longest name is picked.
+            (["-h", "--help"], [], "Try 'cli foo --help' for help."),
+            # -h shadowed by a subcommand option, --help still available.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h")],
+                "Try 'cli foo --help' for help.",
+            ),
+            # --help shadowed, -h still available.
+            (
+                ["-h", "--help"],
+                [click.option("--help-file", "--help")],
+                "Try 'cli foo -h' for help.",
+            ),
+            # Both names shadowed: no hint line at all.
+            (
+                ["-h", "--help"],
+                [click.option("--host", "-h"), click.option("--help-file", "--help")],
+                None,
+            ),
+            # Single custom help name, not shadowed.
+            (["--man"], [], "Try 'cli foo --man' for help."),
+            # Three help names, one shadowed, longest survivor picked.
+            (
+                ["-h", "--help", "--info"],
+                [click.option("--info-file", "--info")],
+                "Try 'cli foo --help' for help.",
+            ),
+        ],
+    )
+    def test_formatting_usage_error_help_hint(
+        runner, help_names, extra_options, expected_hint
+    ):
+        """The error hint should only show non-shadowed help option names, picking the
+        longest for readability.
+        """
+    
+        @click.group(context_settings={"help_option_names": help_names})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("required_arg")
+        def foo(required_arg, **kwargs):
+            pass
+    
+        for option in extra_options:
+            option(foo)
+    
+        result = runner.invoke(cli, ["foo"])
+        assert result.exit_code == 2
+        lines = result.output.splitlines()
+>       assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E       AssertionError: assert 'Usage: cli [...AND [ARGS]...' == 'Usage: cli f... REQUIRED_ARG'
+E         
+E         - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+tests/test_formatting.py:306: AssertionError
+___________________ test_invoke_by_primary_name_and_aliases ____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e88450590>
+
+    def test_invoke_by_primary_name_and_aliases(runner):
+        cli = make_cli()
+        for name in ("remove", "rm", "del"):
+            result = runner.invoke(cli, [name, "x"])
+>           assert result.exit_code == 0, result.output
+E           AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E             Try 'cli --help' for help.
+E             
+E             Error: No such command 'remove'. Did you mean 'remove'?
+E             
+E           assert 2 == 0
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_harbor_feature.py:35: AssertionError
+_______________________ test_get_command_resolves_alias ________________________
+
+    def test_get_command_resolves_alias():
+        cli = make_cli()
+        with click.Context(cli) as ctx:
+>           assert cli.get_command(ctx, "rm") is cli.commands["remove"]
+E           AssertionError: assert None is <Command remove>
+E            +  where None = get_command(<click.core.Context object at 0x7f8e8327e490>, 'rm')
+E            +    where get_command = <Group cli>.get_command
+
+tests/test_harbor_feature.py:42: AssertionError
+___________________ test_invoked_subcommand_is_primary_name ____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e82c2baf0>
+
+    def test_invoked_subcommand_is_primary_name(runner):
+        seen = {}
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            seen["invoked"] = ctx.invoked_subcommand
+    
+        @cli.command(aliases=["ls"])
+        @click.pass_context
+        def list_items(ctx):
+            seen["info_name"] = ctx.info_name
+    
+        result = runner.invoke(cli, ["ls"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'ls'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_harbor_feature.py:66: AssertionError
+___________________________ test_help_shows_aliases ____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e882798d0>
+
+    def test_help_shows_aliases(runner):
+        result = runner.invoke(make_cli(), ["--help"])
+        assert result.exit_code == 0
+>       assert "remove (rm, del)" in result.output
+E       AssertionError: assert 'remove (rm, del)' in 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_harbor_feature.py:73: AssertionError
+_____________________________ test_command[Group] ______________________________
+
+obj = <Group cli>
+expect = {'name': 'cli', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+
+    @pytest.mark.parametrize(
+        ("obj", "expect"),
+        [
+            pytest.param(*HELLO_COMMAND, id="Command"),
+            pytest.param(*HELLO_GROUP, id="Group"),
+            pytest.param(
+                click.Group(
+                    "base",
+                    [click.Command("test", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],
+                ),
+                {
+                    "name": "base",
+                    "params": [HELP_OPTION[1]],
+                    "help": None,
+                    "epilog": None,
+                    "short_help": None,
+                    "hidden": False,
+                    "deprecated": False,
+                    "commands": {
+                        "cli": HELLO_GROUP[1],
+                        "test": {
+                            "name": "test",
+                            "params": [NAME_ARGUMENT[1], HELP_OPTION[1]],
+                            "help": None,
+                            "epilog": None,
+                            "short_help": None,
+                            "hidden": False,
+                            "deprecated": False,
+                        },
+                    },
+                    "chain": False,
+                },
+                id="Nested Group",
+            ),
+        ],
+    )
+    def test_command(obj, expect):
+        ctx = click.Context(obj)
+        out = obj.to_info_dict(ctx)
+>       assert out == expect
+E       AssertionError: assert {'name': 'cli...g': None, ...} == {'name': 'cli...g': None, ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'commands': {}} != {'commands': {'hello': {'name': 'hello', 'params': [{'name': 'number', 'param_type_name': 'option', 'opts': ['-c', '--...lp', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}}}
+E         Use -v to get more diff
+
+tests/test_info_dict.py:256: AssertionError
+__________________________ test_command[Nested Group] __________________________
+
+obj = <Group base>
+expect = {'name': 'base', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+
+    @pytest.mark.parametrize(
+        ("obj", "expect"),
+        [
+            pytest.param(*HELLO_COMMAND, id="Command"),
+            pytest.param(*HELLO_GROUP, id="Group"),
+            pytest.param(
+                click.Group(
+                    "base",
+                    [click.Command("test", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],
+                ),
+                {
+                    "name": "base",
+                    "params": [HELP_OPTION[1]],
+                    "help": None,
+                    "epilog": None,
+                    "short_help": None,
+                    "hidden": False,
+                    "deprecated": False,
+                    "commands": {
+                        "cli": HELLO_GROUP[1],
+                        "test": {
+                            "name": "test",
+                            "params": [NAME_ARGUMENT[1], HELP_OPTION[1]],
+                            "help": None,
+                            "epilog": None,
+                            "short_help": None,
+                            "hidden": False,
+                            "deprecated": False,
+                        },
+                    },
+                    "chain": False,
+                },
+                id="Nested Group",
+            ),
+        ],
+    )
+    def test_command(obj, expect):
+        ctx = click.Context(obj)
+        out = obj.to_info_dict(ctx)
+>       assert out == expect
+E       AssertionError: assert {'name': 'bas...g': None, ...} == {'name': 'bas...g': None, ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'commands': {}} != {'commands': {'cli': {'name': 'cli', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': [...lp', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}}}
+E         Use -v to get more diff
+
+tests/test_info_dict.py:256: AssertionError
+__________________________ test_command_normalization __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8e884281a0>
+
+    def test_command_normalization(runner):
+        @click.group(context_settings=CONTEXT_SETTINGS)
+        def cli():
+            pass
+    
+        @cli.command()
+        def foo():
+            click.echo("here!")
+    
+        result = runner.invoke(cli, ["FOO"])
+>       assert result.output == "here!\n"
+E       assert "Usage: cli [...mean 'foo'?\n" == 'here!\n'
+E         
+E         - here!
+E         + Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         + Try 'cli --help' for help.
+E         + 
+E         + Error: No such command 'foo'. Did you mean 'foo'?
+
+tests/test_normalization.py:63: AssertionError
+_________________ test_show_envvar_auto_prefix_dash_in_command _________________
+
+runner = <click.testing.CliRunner object at 0x7f8e877540c0>
+
+    def test_show_envvar_auto_prefix_dash_in_command(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--baz", show_envvar=True)
+        def foo_bar(baz):
+            pass
+    
+        result = runner.invoke(cli, ["foo-bar", "--help"], auto_envvar_prefix="TEST")
+>       assert not result.exception
+E       assert not SystemExit(2)
+E        +  where SystemExit(2) = <Result SystemExit(2)>.exception
+
+tests/test_options.py:865: AssertionError
+__________________________________ test_group __________________________________
+
+    def test_group():
+        cli = Group("cli", params=[Option(["-a"])], commands=[Command("x"), Command("y")])
+>       assert _get_words(cli, [], "") == ["x", "y"]
+E       AssertionError: assert [] == ['x', 'y']
+E         
+E         Right contains 2 more items, first extra item: 'x'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:45: AssertionError
+______________________ test_nested_group[args0--expect0] _______________________
+
+args = [], word = '', expect = ['get']
+
+    @pytest.mark.parametrize(
+        ("args", "word", "expect"),
+        [
+            ([], "", ["get"]),
+            (["get"], "", ["full"]),
+            (["get", "full"], "", ["data"]),
+            (["get", "full"], "-", ["--verbose", "--help"]),
+            (["get", "full", "data"], "", []),
+            (["get", "full", "data"], "-", ["-a", "--help"]),
+        ],
+    )
+    def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Group(
+                    "get",
+                    commands=[
+                        Group(
+                            "full",
+                            params=[Option(["--verbose"])],
+                            commands=[Command("data", params=[Option(["-a"])])],
+                        )
+                    ],
+                )
+            ],
+        )
+>       assert _get_words(cli, args, word) == expect
+E       AssertionError: assert [] == ['get']
+E         
+E         Right contains one more item: 'get'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:76: AssertionError
+______________________ test_nested_group[args1--expect1] _______________________
+
+args = ['get'], word = '', expect = ['full']
+
+    @pytest.mark.parametrize(
+        ("args", "word", "expect"),
+        [
+            ([], "", ["get"]),
+            (["get"], "", ["full"]),
+            (["get", "full"], "", ["data"]),
+            (["get", "full"], "-", ["--verbose", "--help"]),
+            (["get", "full", "data"], "", []),
+            (["get", "full", "data"], "-", ["-a", "--help"]),
+        ],
+    )
+    def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Group(
+                    "get",
+                    commands=[
+                        Group(
+                            "full",
+                            params=[Option(["--verbose"])],
+                            commands=[Command("data", params=[Option(["-a"])])],
+                        )
+                    ],
+                )
+            ],
+        )
+>       assert _get_words(cli, args, word) == expect
+E       AssertionError: assert [] == ['full']
+E         
+E         Right contains one more item: 'full'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:76: AssertionError
+______________________ test_nested_group[args2--expect2] _______________________
+
+args = ['get', 'full'], word = '', expect = ['data']
+
+    @pytest.mark.parametrize(
+        ("args", "word", "expect"),
+        [
+            ([], "", ["get"]),
+            (["get"], "", ["full"]),
+            (["get", "full"], "", ["data"]),
+            (["get", "full"], "-", ["--verbose", "--help"]),
+            (["get", "full", "data"], "", []),
+            (["get", "full", "data"], "-", ["-a", "--help"]),
+        ],
+    )
+    def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Group(
+                    "get",
+                    commands=[
+                        Group(
+                            "full",
+                            params=[Option(["--verbose"])],
+                            commands=[Command("data", params=[Option(["-a"])])],
+                        )
+                    ],
+                )
+            ],
+        )
+>       assert _get_words(cli, args, word) == expect
+E       AssertionError: assert [] == ['data']
+E         
+E         Right contains one more item: 'data'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:76: AssertionError
+______________________ test_nested_group[args3---expect3] ______________________
+
+args = ['get', 'full'], word = '-', expect = ['--verbose', '--help']
+
+    @pytest.mark.parametrize(
+        ("args", "word", "expect"),
+        [
+            ([], "", ["get"]),
+            (["get"], "", ["full"]),
+            (["get", "full"], "", ["data"]),
+            (["get", "full"], "-", ["--verbose", "--help"]),
+            (["get", "full", "data"], "", []),
+            (["get", "full", "data"], "-", ["-a", "--help"]),
+        ],
+    )
+    def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Group(
+                    "get",
+                    commands=[
+                        Group(
+                            "full",
+                            params=[Option(["--verbose"])],
+                            commands=[Command("data", params=[Option(["-a"])])],
+                        )
+                    ],
+                )
+            ],
+        )
+>       assert _get_words(cli, args, word) == expect
+E       AssertionError: assert ['--help'] == ['--verbose', '--help']
+E         
+E         At index 0 diff: '--help' != '--verbose'
+E         Right contains one more item: '--help'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:76: AssertionError
+______________________ test_nested_group[args5---expect5] ______________________
+
+args = ['get', 'full', 'data'], word = '-', expect = ['-a', '--help']
+
+    @pytest.mark.parametrize(
+        ("args", "word", "expect"),
+        [
+            ([], "", ["get"]),
+            (["get"], "", ["full"]),
+            (["get", "full"], "", ["data"]),
+            (["get", "full"], "-", ["--verbose", "--help"]),
+            (["get", "full", "data"], "", []),
+            (["get", "full", "data"], "-", ["-a", "--help"]),
+        ],
+    )
+    def test_nested_group(args: list[str], word: str, expect: list[str]) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Group(
+                    "get",
+                    commands=[
+                        Group(
+                            "full",
+                            params=[Option(["--verbose"])],
+                            commands=[Command("data", params=[Option(["-a"])])],
+                        )
+                    ],
+                )
+            ],
+        )
+>       assert _get_words(cli, args, word) == expect
+E       AssertionError: assert ['--help'] == ['-a', '--help']
+E         
+E         At index 0 diff: '--help' != '-a'
+E         Right contains one more item: '--help'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:76: AssertionError
+________________________ test_group_command_same_option ________________________
+
+    def test_group_command_same_option():
+        cli = Group(
+            "cli", params=[Option(["-a"])], commands=[Command("x", params=[Option(["-a"])])]
+        )
+        assert _get_words(cli, [], "-") == ["-a", "--help"]
+        assert _get_words(cli, ["-a", "a"], "-") == ["--help"]
+>       assert _get_words(cli, ["-a", "a", "x"], "-") == ["-a", "--help"]
+E       AssertionError: assert ['--help'] == ['-a', '--help']
+E         
+E         At index 0 diff: '--help' != '-a'
+E         Right contains one more item: '--help'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:85: AssertionError
+_________________________________ test_chained _________________________________
+
+    def test_chained():
+        cli = Group(
+            "cli",
+            chain=True,
+            commands=[
+                Command("set", params=[Option(["-y"])]),
+                Command("start"),
+                Group("get", commands=[Command("full")]),
+            ],
+        )
+>       assert _get_words(cli, [], "") == ["get", "set", "start"]
+E       AssertionError: assert [] == ['get', 'set', 'start']
+E         
+E         Right contains 3 more items, first extra item: 'get'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:99: AssertionError
+_______________________________ test_help_option _______________________________
+
+    def test_help_option():
+        cli = Group("cli", commands=[Command("with"), Command("no", add_help_option=False)])
+        assert _get_words(cli, ["with"], "--") == ["--help"]
+>       assert _get_words(cli, ["no"], "--") == []
+E       AssertionError: assert ['--help'] == []
+E         
+E         Left contains one more item: '--help'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:111: AssertionError
+_________________________________ test_hidden __________________________________
+
+    def test_hidden():
+        cli = Group(
+            "cli",
+            commands=[
+                Command(
+                    "hidden",
+                    add_help_option=False,
+                    hidden=True,
+                    params=[
+                        Option(["-a"]),
+                        Option(["-b"], type=Choice(["a", "b"]), hidden=True),
+                    ],
+                )
+            ],
+        )
+        assert "hidden" not in _get_words(cli, [], "")
+        assert "hidden" not in _get_words(cli, [], "hidden")
+>       assert _get_words(cli, ["hidden"], "-") == ["-a"]
+E       AssertionError: assert ['--help'] == ['-a']
+E         
+E         At index 0 diff: '--help' != '-a'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:325: AssertionError
+___________________________ test_add_different_name ____________________________
+
+    def test_add_different_name():
+        cli = Group("cli", commands={"renamed": Command("original")})
+        words = _get_words(cli, [], "")
+>       assert "renamed" in words
+E       AssertionError: assert 'renamed' in []
+
+tests/test_shell_completion.py:332: AssertionError
+_______________ test_full_complete[bash-env0-plain,a\nplain,b\n] _______________
+
+runner = <click.testing.CliRunner object at 0x7f8e878e8a60>, shell = 'bash'
+env = {'COMP_WORDS': '', 'COMP_CWORD': '0', '_CLI_COMPLETE': 'bash_complete'}
+expect = 'plain,a\nplain,b\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain,a\nplain,b\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain,a\nplain,b\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+___________________ test_full_complete[bash-env1-plain,b\n] ____________________
+
+runner = <click.testing.CliRunner object at 0x7f8e87837c40>, shell = 'bash'
+env = {'COMP_WORDS': 'a b', 'COMP_CWORD': '1', '_CLI_COMPLETE': 'bash_complete'}
+expect = 'plain,b\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain,b\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain,b\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+__________ test_full_complete[zsh-env2-plain\na\n_\nplain\nb\nbee\n] ___________
+
+runner = <click.testing.CliRunner object at 0x7f8e878346e0>, shell = 'zsh'
+env = {'COMP_WORDS': '', 'COMP_CWORD': '0', '_CLI_COMPLETE': 'zsh_complete'}
+expect = 'plain\na\n_\nplain\nb\nbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\na\n_\nplain\nb\nbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\na\n_\nplain\nb\nbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_________________ test_full_complete[zsh-env3-plain\nb\nbee\n] _________________
+
+runner = <click.testing.CliRunner object at 0x7f8e878352b0>, shell = 'zsh'
+env = {'COMP_WORDS': 'a b', 'COMP_CWORD': '1', '_CLI_COMPLETE': 'zsh_complete'}
+expect = 'plain\nb\nbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\nb\nbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\nb\nbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+____________ test_full_complete[fish-env4-plain,a\nplain,b\tbee\n] _____________
+
+runner = <click.testing.CliRunner object at 0x7f8e878871c0>, shell = 'fish'
+env = {'COMP_WORDS': '', 'COMP_CWORD': '', '_CLI_COMPLETE': 'fish_complete'}
+expect = 'plain,a\nplain,b\tbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain,a\nplain,b\tbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain,a\nplain,b\tbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_________________ test_full_complete[fish-env5-plain,b\tbee\n] _________________
+
+runner = <click.testing.CliRunner object at 0x7f8e87887700>, shell = 'fish'
+env = {'COMP_WORDS': 'a b', 'COMP_CWORD': 'b', '_CLI_COMPLETE': 'fish_complete'}
+expect = 'plain,b\tbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain,b\tbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain,b\tbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_________________ test_full_complete[fish-env6-plain,b\tbee\n] _________________
+
+runner = <click.testing.CliRunner object at 0x7f8e878879a0>, shell = 'fish'
+env = {'COMP_WORDS': 'a "b', 'COMP_CWORD': '"b', '_CLI_COMPLETE': 'fish_complete'}
+expect = 'plain,b\tbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain,b\tbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain,b\tbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_______ test_full_complete[powershell-env7-plain\na\n_\nplain\nb\nbee\n] _______
+
+runner = <click.testing.CliRunner object at 0x7f8e87885b70>
+shell = 'powershell'
+env = {'COMP_WORDS': '', 'COMP_CWORD': '0', '_CLI_COMPLETE': 'powershell_complete'}
+expect = 'plain\na\n_\nplain\nb\nbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\na\n_\nplain\nb\nbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\na\n_\nplain\nb\nbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_____________ test_full_complete[powershell-env8-plain\nb\nbee\n] ______________
+
+runner = <click.testing.CliRunner object at 0x7f8e878869e0>
+shell = 'powershell'
+env = {'COMP_WORDS': 'a b', 'COMP_CWORD': '1', '_CLI_COMPLETE': 'powershell_complete'}
+expect = 'plain\nb\nbee\n'
+
+    @pytest.mark.parametrize(
+        ("shell", "env", "expect"),
+        [
+            ("bash", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain,a\nplain,b\n"),
+            ("bash", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain,b\n"),
+            ("zsh", {"COMP_WORDS": "", "COMP_CWORD": "0"}, "plain\na\n_\nplain\nb\nbee\n"),
+            ("zsh", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+            ("fish", {"COMP_WORDS": "", "COMP_CWORD": ""}, "plain,a\nplain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": "a b", "COMP_CWORD": "b"}, "plain,b\tbee\n"),
+            ("fish", {"COMP_WORDS": 'a "b', "COMP_CWORD": '"b'}, "plain,b\tbee\n"),
+            (
+                "powershell",
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                "plain\na\n_\nplain\nb\nbee\n",
+            ),
+            ("powershell", {"COMP_WORDS": "a b", "COMP_CWORD": "1"}, "plain\nb\nbee\n"),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_full_complete(runner, shell, env, expect):
+        cli = Group("cli", commands=[Command("a"), Command("b", help="bee")])
+        env["_CLI_COMPLETE"] = f"{shell}_complete"
+        result = runner.invoke(cli, env=env)
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\nb\nbee\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\nb\nbee\n'
+E         + '\n'
+
+tests/test_shell_completion.py:391: AssertionError
+_ test_zsh_full_complete_with_colons[env0-plain\na\n_\nplain\nb\nbee\nplain\nc\\:d\ncee:dee\nplain\nc:e\n_\n] _
+
+runner = <click.testing.CliRunner object at 0x7f8e8778f9a0>
+env = {'COMP_WORDS': '', 'COMP_CWORD': '0'}
+expect = 'plain\na\n_\nplain\nb\nbee\nplain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+
+    @pytest.mark.parametrize(
+        ("env", "expect"),
+        [
+            (
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        a
+                        _
+                        plain
+                        b
+                        bee
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c:", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_zsh_full_complete_with_colons(
+        runner, env: Mapping[str, str], expect: str
+    ) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Command("a"),
+                Command("b", help="bee"),
+                Command("c:d", help="cee:dee"),
+                Command("c:e"),
+            ],
+        )
+        result = runner.invoke(
+            cli,
+            env={
+                **env,
+                "_CLI_COMPLETE": "zsh_complete",
+            },
+        )
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\na\n_\...ain\nc:e\n_\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\na\n_\nplain\nb\nbee\nplain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+E         + '\n'
+
+tests/test_shell_completion.py:478: AssertionError
+_ test_zsh_full_complete_with_colons[env1-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n] _
+
+runner = <click.testing.CliRunner object at 0x7f8e8778f070>
+env = {'COMP_WORDS': 'a c', 'COMP_CWORD': '1'}
+expect = 'plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+
+    @pytest.mark.parametrize(
+        ("env", "expect"),
+        [
+            (
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        a
+                        _
+                        plain
+                        b
+                        bee
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c:", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_zsh_full_complete_with_colons(
+        runner, env: Mapping[str, str], expect: str
+    ) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Command("a"),
+                Command("b", help="bee"),
+                Command("c:d", help="cee:dee"),
+                Command("c:e"),
+            ],
+        )
+        result = runner.invoke(
+            cli,
+            env={
+                **env,
+                "_CLI_COMPLETE": "zsh_complete",
+            },
+        )
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\nc\\:d...ain\nc:e\n_\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+E         + '\n'
+
+tests/test_shell_completion.py:478: AssertionError
+_ test_zsh_full_complete_with_colons[env2-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n] _
+
+runner = <click.testing.CliRunner object at 0x7f8e8778db70>
+env = {'COMP_WORDS': 'a c:', 'COMP_CWORD': '1'}
+expect = 'plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+
+    @pytest.mark.parametrize(
+        ("env", "expect"),
+        [
+            (
+                {"COMP_WORDS": "", "COMP_CWORD": "0"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        a
+                        _
+                        plain
+                        b
+                        bee
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+            (
+                {"COMP_WORDS": "a c:", "COMP_CWORD": "1"},
+                textwrap.dedent(
+                    """\
+                        plain
+                        c\\:d
+                        cee:dee
+                        plain
+                        c:e
+                        _
+                    """
+                ),
+            ),
+        ],
+    )
+    @pytest.mark.usefixtures("_patch_for_completion")
+    def test_zsh_full_complete_with_colons(
+        runner, env: Mapping[str, str], expect: str
+    ) -> None:
+        cli = Group(
+            "cli",
+            commands=[
+                Command("a"),
+                Command("b", help="bee"),
+                Command("c:d", help="cee:dee"),
+                Command("c:e"),
+            ],
+        )
+        result = runner.invoke(
+            cli,
+            env={
+                **env,
+                "_CLI_COMPLETE": "zsh_complete",
+            },
+        )
+>       assert result.output == expect
+E       AssertionError: assert '\n' == 'plain\nc\\:d...ain\nc:e\n_\n'
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - 'plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n'
+E         + '\n'
+
+tests/test_shell_completion.py:478: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_arguments.py::test_subcommand_help - assert not SystemExit(2)
+FAILED tests/test_arguments.py::test_nested_subcommand_help - assert not Syst...
+FAILED tests/test_basic.py::test_basic_group - AssertionError: assert 'This i...
+FAILED tests/test_basic.py::test_group_commands_dict - assert "Usage: root .....
+FAILED tests/test_basic.py::test_group_from_list - assert "Usage: root ...mea...
+FAILED tests/test_basic.py::test_summary_line - AssertionError: assert 'Summa...
+FAILED tests/test_chain.py::test_basic_chaining - assert not SystemExit(2)
+FAILED tests/test_chain.py::test_chaining_help[args2-SDIST HELP] - assert not...
+FAILED tests/test_chain.py::test_chaining_help[args3-BDIST HELP] - assert not...
+FAILED tests/test_chain.py::test_chaining_help[args4-SDIST HELP] - assert not...
+FAILED tests/test_chain.py::test_chaining_with_options - assert not SystemExi...
+FAILED tests/test_chain.py::test_chaining_with_arguments - assert not SystemE...
+FAILED tests/test_chain.py::test_pipeline[args1-foo \n bar-expect1] - assert ...
+FAILED tests/test_chain.py::test_pipeline[args2-foo \n bar-expect2] - assert ...
+FAILED tests/test_chain.py::test_args_and_chain - assert not SystemExit(2)
+FAILED tests/test_chain.py::test_group_arg_behavior - assert not SystemExit(2)
+FAILED tests/test_command_decorators.py::test_group_no_parens - assert System...
+FAILED tests/test_commands.py::test_other_command_forward - assert not System...
+FAILED tests/test_commands.py::test_forwarded_params_consistency - assert not...
+FAILED tests/test_commands.py::test_auto_shorthelp - AssertionError: assert N...
+FAILED tests/test_commands.py::test_default_maps - assert not SystemExit(2)
+FAILED tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\nmove\n]
+FAILED tests/test_commands.py::test_custom_parser - assert SystemExit(2) is None
+FAILED tests/test_commands.py::test_object_propagation - assert SystemExit(2)...
+FAILED tests/test_commands.py::test_invoked_subcommand - assert not SystemExi...
+FAILED tests/test_commands.py::test_group_add_command_name - assert 2 == 0
+FAILED tests/test_commands.py::test_deprecated_help_text_is_not_translated - ...
+FAILED tests/test_commands.py::test_group_invoke_collects_used_option_prefixes
+FAILED tests/test_context.py::test_ensure_context_objects - assert not System...
+FAILED tests/test_context.py::test_get_context_objects - assert not SystemExi...
+FAILED tests/test_context.py::test_get_context_objects_no_ensuring - assert n...
+FAILED tests/test_context.py::test_get_context_objects_missing - assert False
+FAILED tests/test_context.py::test_make_pass_meta_decorator - assert None == ...
+FAILED tests/test_context.py::test_pass_obj - assert not SystemExit(2)
+FAILED tests/test_context.py::test_make_pass_decorator_args - assert not Syst...
+FAILED tests/test_context.py::test_propagate_show_default_setting - assert '[...
+FAILED tests/test_defaults.py::test_flag_default_map - assert 'False' in "Usa...
+FAILED tests/test_formatting.py::test_wrapping_long_options_strings - assert ...
+FAILED tests/test_formatting.py::test_wrapping_long_command_name - assert not...
+FAILED tests/test_formatting.py::test_formatting_usage_error_nested - assert ...
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names3-extra_options3-None]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.]
+FAILED tests/test_harbor_feature.py::test_invoke_by_primary_name_and_aliases
+FAILED tests/test_harbor_feature.py::test_get_command_resolves_alias - Assert...
+FAILED tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name
+FAILED tests/test_harbor_feature.py::test_help_shows_aliases - AssertionError...
+FAILED tests/test_info_dict.py::test_command[Group] - AssertionError: assert ...
+FAILED tests/test_info_dict.py::test_command[Nested Group] - AssertionError: ...
+FAILED tests/test_normalization.py::test_command_normalization - assert "Usag...
+FAILED tests/test_options.py::test_show_envvar_auto_prefix_dash_in_command - ...
+FAILED tests/test_shell_completion.py::test_group - AssertionError: assert []...
+FAILED tests/test_shell_completion.py::test_nested_group[args0--expect0] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args1--expect1] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args2--expect2] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args3---expect3] - A...
+FAILED tests/test_shell_completion.py::test_nested_group[args5---expect5] - A...
+FAILED tests/test_shell_completion.py::test_group_command_same_option - Asser...
+FAILED tests/test_shell_completion.py::test_chained - AssertionError: assert ...
+FAILED tests/test_shell_completion.py::test_help_option - AssertionError: ass...
+FAILED tests/test_shell_completion.py::test_hidden - AssertionError: assert [...
+FAILED tests/test_shell_completion.py::test_add_different_name - AssertionErr...
+FAILED tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\nplain,b\n]
+FAILED tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\n]
+FAILED tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\na\n_\nplain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\nplain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env5-plain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env6-plain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[powershell-env7-plain\na\n_\nplain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[powershell-env8-plain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env0-plain\na\n_\nplain\nb\nbee\nplain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env1-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env2-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+77 failed, 2368 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.95s
+pytest exit code: 1

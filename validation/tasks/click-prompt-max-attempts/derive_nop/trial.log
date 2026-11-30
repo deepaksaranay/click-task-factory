@@ -1,0 +1,35 @@
+
+runner = <click.testing.CliRunner object at 0x7f7a9210cfa0>
+
+    def test_option_prompt_max_attempts_default_unlimited(runner):
+        @click.command()
+        @click.option("--count", type=int, prompt=True)
+        def cli(count):
+            click.echo(f"count={count}")
+    
+>       assert cli.params[0].prompt_max_attempts is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'prompt_max_attempts'
+
+tests/test_harbor_feature.py:90: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts - ...
+FAILED tests/test_harbor_feature.py::test_prompt_succeeds_before_limit - Asse...
+FAILED tests/test_harbor_feature.py::test_empty_input_does_not_count - Assert...
+FAILED tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt
+FAILED tests/test_harbor_feature.py::test_invalid_max_attempts[0] - TypeError...
+FAILED tests/test_harbor_feature.py::test_invalid_max_attempts[-3] - TypeErro...
+FAILED tests/test_harbor_feature.py::test_option_prompt_max_attempts - TypeEr...
+FAILED tests/test_harbor_feature.py::test_option_prompt_max_attempts_default_unlimited
+8 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.28s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 0,
+  "fail_to_pass_passed": 0,
+  "pass_to_pass_total": 0,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": []
+}

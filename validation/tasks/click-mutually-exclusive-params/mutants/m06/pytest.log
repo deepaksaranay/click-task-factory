@@ -1,0 +1,107 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................FF..F...F....................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+................................................sssssssssssssssssssss... [ 64%]
+...............ss....................................................... [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...................s.................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ test_two_options_conflict ___________________________
+
+runner = <click.testing.CliRunner object at 0x7f158717c0c0>
+
+    def test_two_options_conflict(runner):
+        result = runner.invoke(make_cli(), ["--json", "--yaml"])
+        assert result.exit_code == 2
+>       assert "Options --json and --yaml are mutually exclusive." in result.output
+E       assert 'Options --json and --yaml are mutually exclusive.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Options --json or --yaml are mutually exclusive.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Options --json or --yaml are mutually exclusive.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:38: AssertionError
+______________ test_three_options_conflict_listed_in_group_order _______________
+
+runner = <click.testing.CliRunner object at 0x7f1587192b30>
+
+    def test_three_options_conflict_listed_in_group_order(runner):
+        result = runner.invoke(make_cli(), ["--csv", "--yaml", "--json"])
+        assert result.exit_code == 2
+>       assert "Options --json, --yaml and --csv are mutually exclusive." in result.output
+E       assert 'Options --json, --yaml and --csv are mutually exclusive.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Options --json, --yaml or --csv are mutually exclusive.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Options --json, --yaml or --csv are mutually exclusive.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:44: AssertionError
+_____________________________ test_argument_label ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f1587247150>
+
+    def test_argument_label(runner):
+        @click.command(mutually_exclusive=[("src", "url")])
+        @click.argument("src", required=False)
+        @click.option("--url")
+        def cli(src, url):
+            pass
+    
+        result = runner.invoke(cli, ["file.txt", "--url", "http://x"])
+        assert result.exit_code == 2
+>       assert "Options SRC and --url are mutually exclusive." in result.output
+E       assert 'Options SRC and --url are mutually exclusive.' in "Usage: cli [OPTIONS] [SRC]\nTry 'cli --help' for help.\n\nError: Options SRC or --url are mutually exclusive.\n"
+E        +  where "Usage: cli [OPTIONS] [SRC]\nTry 'cli --help' for help.\n\nError: Options SRC or --url are mutually exclusive.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:74: AssertionError
+_____________________________ test_works_on_groups _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f1587246d60>
+
+    def test_works_on_groups(runner):
+        @click.group(mutually_exclusive=[("quiet", "loud")])
+        @click.option("--quiet", is_flag=True)
+        @click.option("--loud", is_flag=True)
+        def cli(quiet, loud):
+            pass
+    
+        @cli.command()
+        def sub():
+            click.echo("sub")
+    
+        result = runner.invoke(cli, ["--quiet", "--loud", "sub"])
+        assert result.exit_code == 2
+>       assert "Options --quiet and --loud are mutually exclusive." in result.output
+E       assert 'Options --quiet and --loud are mutually exclusive.' in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Options --quiet or --loud are mutually exclusive.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Options --quiet or --loud are mutually exclusive.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_two_options_conflict - assert 'Opti...
+FAILED tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order
+FAILED tests/test_harbor_feature.py::test_argument_label - assert 'Options SR...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - assert 'Options -...
+4 failed, 2442 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.95s
+pytest exit code: 1

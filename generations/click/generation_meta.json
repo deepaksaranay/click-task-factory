@@ -1,0 +1,5 @@
+{
+  "model": "claude-opus-5-5",
+  "how": "Recorded outputs of the ideation and generation prompts in taskfactory/ideation.py and taskfactory/generator.py. Produced with Claude Opus 5.5 working as a coding agent against a worktree at the base commit, then checked by the pipeline's validator. Replaying them (--backend replay) needs no API key and reproduces the submitted tasks byte for byte.",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+}

@@ -1,0 +1,13 @@
+[
+ "tests/test_harbor_feature.py::test_alias_conflicts_with_existing_alias",
+ "tests/test_harbor_feature.py::test_alias_conflicts_with_existing_command_name",
+ "tests/test_harbor_feature.py::test_command_stores_aliases",
+ "tests/test_harbor_feature.py::test_get_command_resolves_alias",
+ "tests/test_harbor_feature.py::test_help_shows_aliases",
+ "tests/test_harbor_feature.py::test_invoke_by_primary_name_and_aliases",
+ "tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name",
+ "tests/test_harbor_feature.py::test_list_commands_only_primary_names",
+ "tests/test_harbor_feature.py::test_name_conflicts_with_existing_alias",
+ "tests/test_harbor_feature.py::test_reregistering_same_name_is_allowed",
+ "tests/test_harbor_feature.py::test_unknown_command_still_errors"
+]

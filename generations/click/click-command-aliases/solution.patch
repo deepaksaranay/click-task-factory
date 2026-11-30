@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6bfa09e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1077,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: Alternative names this command can be invoked with when it is
++        #: registered on a :class:`Group`.
++        self.aliases: list[str] = list(aliases or ())
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1808,8 +1812,36 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++
++        for other_name, other in self.commands.items():
++            if other_name == name:
++                continue
++
++            other_aliases = getattr(other, "aliases", ())
++
++            if name in other_aliases:
++                raise ValueError(
++                    f"Command name {name!r} is already an alias of {other_name!r}."
++                )
++
++            for alias in cmd.aliases:
++                if alias == other_name or alias in other_aliases:
++                    raise ValueError(
++                        f"Alias {alias!r} conflicts with command {other_name!r}."
++                    )
++
+         self.commands[name] = cmd
+ 
++    def _resolve_alias(self, cmd_name: str) -> str | None:
++        """Return the registered name of the command that has ``cmd_name``
++        as an alias, or ``None``.
++        """
++        for name, cmd in self.commands.items():
++            if cmd_name in getattr(cmd, "aliases", ()):
++                return name
++
++        return None
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -1958,9 +1990,18 @@ class Group(Command):
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+-        object if it exists or returns ``None``.
++        object if it exists or returns ``None``. Command aliases are
++        resolved as well.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None:
++            name = self._resolve_alias(cmd_name)
++
++            if name is not None:
++                cmd = self.commands[name]
++
++        return cmd
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1997,6 +2038,11 @@ class Group(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
++                aliases = getattr(cmd, "aliases", ())
++
++                if aliases:
++                    subcommand = f"{subcommand} ({', '.join(aliases)})"
++
+                 rows.append((subcommand, help))
+ 
+             if rows:
+@@ -2109,6 +2155,10 @@ class Group(Command):
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++
++        if cmd is not None and cmd_name not in self.commands:
++            cmd_name = self._resolve_alias(cmd_name) or cmd_name
++
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:

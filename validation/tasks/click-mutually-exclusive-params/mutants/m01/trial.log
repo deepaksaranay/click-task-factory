@@ -1,0 +1,41 @@
+Applied reference solution for click-mutually-exclusive-params
+
+        self.hidden = hidden
+        self.deprecated = deprecated
+    
+        #: Groups of parameter names of which at most one may be given
+        #: explicitly (on the command line or through an environment
+        #: variable) in a single invocation.
+        self.mutually_exclusive: list[tuple[str, ...]] = []
+        param_names = {param.name for param in self.params}
+    
+        for group in mutually_exclusive or ():
+            names = tuple(group)
+    
+            if len(names) <= 2:
+>               raise ValueError(
+                    "A mutually exclusive group needs at least two parameters."
+                )
+E               ValueError: A mutually exclusive group needs at least two parameters.
+
+src/click/core.py:1091: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_defaults_do_not_count - ValueError:...
+FAILED tests/test_harbor_feature.py::test_argument_label - ValueError: A mutu...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - ValueError: A mut...
+3 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.86s
+pytest exit code: 1
+{
+  "reward": 0.7692307692307693,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 10,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_defaults_do_not_count",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

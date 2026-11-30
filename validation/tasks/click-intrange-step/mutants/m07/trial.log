@@ -1,0 +1,39 @@
+Applied reference solution for click-intrange-step
+
+
+tests/test_harbor_feature.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:810: in convert
+    self.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <IntRange 0<=x<=10, step 3 clamped>
+message = '11 is not a valid step of 3 from 0.', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: 11 is not a valid step of 3 from 0.
+
+src/click/types.py:222: BadParameter
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_clamp_moves_onto_grid - click.excep...
+1 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.04s
+pytest exit code: 1
+{
+  "reward": 0.9230769230769231,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 12,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_clamp_moves_onto_grid"
+  ]
+}

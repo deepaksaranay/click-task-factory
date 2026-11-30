@@ -1,0 +1,15 @@
+{
+  "id": "click-prompt-max-attempts",
+  "title": "Limit invalid answers in prompt",
+  "category": "interactive-io",
+  "difficulty": "easy",
+  "touched_files": [
+    "src/click/core.py",
+    "src/click/termui.py"
+  ],
+  "new_symbols": [
+    "max_attempts",
+    "prompt_max_attempts"
+  ],
+  "model": "claude-opus-5-5"
+}

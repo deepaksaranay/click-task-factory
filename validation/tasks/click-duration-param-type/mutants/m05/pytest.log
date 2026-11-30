@@ -1,0 +1,217 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+...............................................FFFFFFFFFF..F............ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..................................................................ssssss [ 63%]
+sssssssssssssss..................ss..................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....................................s.................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+____________________ test_duration_rejects_invalid_values[] ____________________
+
+value = ''
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+__________________ test_duration_rejects_invalid_values[abc] ___________________
+
+value = 'abc'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'abc' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+___________________ test_duration_rejects_invalid_values[h] ____________________
+
+value = 'h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'h' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+__________________ test_duration_rejects_invalid_values[1h1h] __________________
+
+value = '1h1h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'1h1h' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+_________________ test_duration_rejects_invalid_values[30m1h] __________________
+
+value = '30m1h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'30m1h' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+__________________ test_duration_rejects_invalid_values[1 h] ___________________
+
+value = '1 h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'1 h' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+_________________ test_duration_rejects_invalid_values[1h 30m] _________________
+
+value = '1h 30m'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'1h 30m' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+___________________ test_duration_rejects_invalid_values[-5] ___________________
+
+value = '-5'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'-5' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+___________________ test_duration_rejects_invalid_values[5x] ___________________
+
+value = '5x'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'5x' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+__________________ test_duration_rejects_invalid_values[1.h] ___________________
+
+value = '1.h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+>       with pytest.raises(click.BadParameter, match="is not a valid duration"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid duration'
+E         Actual message: "'1.h' is a valid duration."
+
+tests/test_harbor_feature.py:31: AssertionError
+____________________ test_duration_invalid_on_command_line _____________________
+
+runner = <click.testing.CliRunner object at 0x7fbf31d5c590>
+
+    def test_duration_invalid_on_command_line(runner):
+        @click.command()
+        @click.option("--timeout", type=click.Duration())
+        def cli(timeout):
+            pass
+    
+        result = runner.invoke(cli, ["--timeout", "soon"])
+        assert result.exit_code == 2
+>       assert "'soon' is not a valid duration." in result.output
+E       assert "'soon' is not a valid duration." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--timeout': 'soon' is a valid duration.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--timeout': 'soon' is a valid duration.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[abc]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h1h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[30m1h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1 h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h 30m]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[-5]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[5x]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1.h]
+FAILED tests/test_harbor_feature.py::test_duration_invalid_on_command_line - ...
+11 failed, 2453 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.36s
+pytest exit code: 1

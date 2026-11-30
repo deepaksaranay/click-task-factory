@@ -1,0 +1,336 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+................................................FF..FFFFF..F............ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..................................................................ssssss [ 63%]
+sssssssssssssss..................ss..................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....................................s.................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+__________________ test_duration_rejects_invalid_values[abc] ___________________
+
+value = 'abc'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = 'abc'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+___________________ test_duration_rejects_invalid_values[h] ____________________
+
+value = 'h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = 'h'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+__________________ test_duration_rejects_invalid_values[1 h] ___________________
+
+value = '1 h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = '1 h'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+_________________ test_duration_rejects_invalid_values[1h 30m] _________________
+
+value = '1h 30m'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = '1h 30m'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+___________________ test_duration_rejects_invalid_values[-5] ___________________
+
+value = '-5'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = '-5'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+___________________ test_duration_rejects_invalid_values[5x] ___________________
+
+value = '5x'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = '5x'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+__________________ test_duration_rejects_invalid_values[1.h] ___________________
+
+value = '1.h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "abc", "h", "1h1h", "30m1h", "1 h", "1h 30m", "-5", "5x", "1.h"]
+    )
+    def test_duration_rejects_invalid_values(value):
+        with pytest.raises(click.BadParameter, match="is not a valid duration"):
+>           click.Duration().convert(value, None, None)
+
+tests/test_harbor_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:676: in convert
+    rv = self._parse(str(value).strip())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DURATION, value = '1.h'
+
+    def _parse(self, value: str) -> timedelta | None:
+        if self._NUMBER_RE.fullmatch(value):
+            return timedelta(seconds=float(value))
+    
+        total = timedelta()
+        pos = 0
+        last_index = -1
+    
+        while pos < len(value):
+            match = self._COMPONENT_RE.match(value, pos)
+    
+            if match is None:
+                pass
+    
+>           number, unit = match.groups()
+                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'groups'
+
+src/click/types.py:658: AttributeError
+____________________ test_duration_invalid_on_command_line _____________________
+
+runner = <click.testing.CliRunner object at 0x7f4e1e496a50>
+
+    def test_duration_invalid_on_command_line(runner):
+        @click.command()
+        @click.option("--timeout", type=click.Duration())
+        def cli(timeout):
+            pass
+    
+        result = runner.invoke(cli, ["--timeout", "soon"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result AttributeError("'NoneType' object has no attribute 'groups'")>.exit_code
+
+tests/test_harbor_feature.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[abc]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1 h]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h 30m]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[-5]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[5x]
+FAILED tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1.h]
+FAILED tests/test_harbor_feature.py::test_duration_invalid_on_command_line - ...
+8 failed, 2456 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.17s
+pytest exit code: 1

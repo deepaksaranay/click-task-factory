@@ -1,0 +1,31 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 7,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 13,
+  "pass_to_pass_failed_examples": [
+    "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]",
+    "tests/test_commands.py::test_unprocessed_options",
+    "tests/test_options.py::test_counting",
+    "tests/test_types/test_IntRange.py::test_range[type0-3-3]",
+    "tests/test_types/test_IntRange.py::test_range[type1-5-5]",
+    "tests/test_types/test_IntRange.py::test_range[type2-100-100]",
+    "tests/test_types/test_IntRange.py::test_range[type3-5-5]",
+    "tests/test_types/test_IntRange.py::test_range[type4--100--100]",
+    "tests/test_types/test_IntRange.py::test_range[type5--1-0]",
+    "tests/test_types/test_IntRange.py::test_range[type6-6-5]",
+    "tests/test_types/test_IntRange.py::test_range[type7-0-1]",
+    "tests/test_types/test_IntRange.py::test_range[type8-5-4]",
+    "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_clamp_moves_onto_grid",
+    "tests/test_harbor_feature.py::test_step_grid_starts_at_min",
+    "tests/test_harbor_feature.py::test_step_grid_with_open_min",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli",
+    "tests/test_harbor_feature.py::test_step_rejects_values_off_grid",
+    "tests/test_harbor_feature.py::test_step_without_min_uses_zero"
+  ]
+}

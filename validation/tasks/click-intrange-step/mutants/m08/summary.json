@@ -1,0 +1,15 @@
+{
+  "reward": 0.6923076923076923,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 9,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_clamp_moves_onto_grid",
+    "tests/test_harbor_feature.py::test_step_grid_starts_at_min",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli",
+    "tests/test_harbor_feature.py::test_step_rejects_values_off_grid"
+  ]
+}

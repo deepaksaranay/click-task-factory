@@ -1,0 +1,15 @@
+{
+  "reward": 0.6923076923076923,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 9,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order",
+    "tests/test_harbor_feature.py::test_two_options_conflict",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

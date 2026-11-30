@@ -1,0 +1,15 @@
+{
+  "id": "click-duration-param-type",
+  "title": "Add a Duration parameter type",
+  "category": "new-param-type",
+  "difficulty": "medium",
+  "touched_files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+  ],
+  "new_symbols": [
+    "Duration",
+    "DurationInfoDict"
+  ],
+  "model": "claude-opus-5-5"
+}

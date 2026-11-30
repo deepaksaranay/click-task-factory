@@ -1,0 +1,9 @@
+# Task scripts run inside Linux containers: keep LF endings even on Windows.
+*.sh        text eol=lf
+*.py        text eol=lf
+*.toml      text eol=lf
+*.md        text eol=lf
+*.json      text eol=lf
+Dockerfile  text eol=lf
+# Reference patches must stay byte-for-byte identical.
+*.patch     -text

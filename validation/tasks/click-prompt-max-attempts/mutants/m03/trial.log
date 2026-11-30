@@ -1,0 +1,41 @@
+Applied reference solution for click-prompt-max-attempts
+
+E        +  where 'Password: a\nRepeat for confirmation: b\nError: The two entered values do not match.\nPassword: c\nRepeat for confirmation: d\nError: The two entered values do not match.\nAborted!\nPassword: ' = <Result SystemExit(1)>.output
+
+tests/test_harbor_feature.py:63: AssertionError
+_______________________ test_option_prompt_max_attempts ________________________
+
+runner = <click.testing.CliRunner object at 0x7f1cb78c9e80>
+
+    def test_option_prompt_max_attempts(runner):
+        @click.command()
+        @click.option("--count", type=int, prompt=True, prompt_max_attempts=1)
+        def cli(count):
+            click.echo(f"count={count}")
+    
+        result = runner.invoke(cli, input="nope\n5\n")
+>       assert result.exit_code == 1
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_harbor_feature.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts - ...
+FAILED tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt
+FAILED tests/test_harbor_feature.py::test_option_prompt_max_attempts - assert...
+3 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.45s
+pytest exit code: 1
+{
+  "reward": 0.625,
+  "fail_to_pass_total": 8,
+  "fail_to_pass_passed": 5,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt",
+    "tests/test_harbor_feature.py::test_option_prompt_max_attempts",
+    "tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts"
+  ]
+}

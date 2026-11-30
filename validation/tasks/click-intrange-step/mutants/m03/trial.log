@@ -1,0 +1,41 @@
+Applied reference solution for click-intrange-step
+
+                    "flag_value": True,
+                    "count": False,
+                    "hidden": False,
+                },
+                id="Flag Option",
+            ),
+            pytest.param(*NAME_ARGUMENT, id="Argument"),
+        ],
+    )
+    def test_parameter(obj, expect):
+        out = obj.to_info_dict()
+>       assert out == expect
+E       AssertionError: assert {'min': 0, 'm...': False, ...} == {'param_type'...max': 10, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'step': None}
+E         Use -v to get more diff
+
+tests/test_info_dict.py:214: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_info_dict_includes_step_only_when_set
+FAILED tests/test_info_dict.py::test_parameter[IntRange ParamType] - Assertio...
+2 failed, 2445 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.88s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 12,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 1,
+  "pass_to_pass_failed_examples": [
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_info_dict_includes_step_only_when_set"
+  ]
+}

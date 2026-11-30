@@ -1,0 +1,39 @@
+Applied reference solution for click-mutually-exclusive-params
+
+            if len(given) < 2:
+                continue
+    
+            labels = []
+    
+            for name in given:
+                param = by_name[name]
+    
+                if isinstance(param, Option):
+                    labels.append(param.opts[0])
+                else:
+                    labels.append(param.human_readable_name)
+    
+            joined = f"{', '.join(labels[:-1])} and {labels[-1]}"
+>           raise UsageError(
+                _("Options {names} are mutually exclusive.").format(names=joined),
+                ctx=ctx,
+            )
+E           click.exceptions.UsageError: Options --json and --yaml are mutually exclusive.
+
+src/click/core.py:1128: UsageError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_resilient_parsing_skips_check - cli...
+1 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.06s
+pytest exit code: 1
+{
+  "reward": 0.9230769230769231,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 12,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_resilient_parsing_skips_check"
+  ]
+}

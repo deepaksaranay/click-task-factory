@@ -1,0 +1,105 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+......................................FF...F....F....................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.................................................sssssssssssssssssssss.. [ 64%]
+................ss...................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+....................s................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_step_rejects_values_off_grid _______________________
+
+    def test_step_rejects_values_off_grid():
+        ty = click.IntRange(0, 100, step=5)
+        with pytest.raises(click.BadParameter) as exc:
+            ty.convert("7", None, None)
+>       assert "7 is not a valid step of 5 from 0." in exc.value.message
+E       AssertionError: assert '7 is not a valid step of 5 from 0.' in '7 is a valid step of 5 from 0.'
+E        +  where '7 is a valid step of 5 from 0.' = BadParameter('7 is a valid step of 5 from 0.').message
+E        +    where BadParameter('7 is a valid step of 5 from 0.') = <ExceptionInfo BadParameter('7 is a valid step of 5 from 0.') tblen=3>.value
+
+tests/test_harbor_feature.py:16: AssertionError
+_________________________ test_step_grid_starts_at_min _________________________
+
+    def test_step_grid_starts_at_min():
+        ty = click.IntRange(min=1, step=2)
+        assert ty.convert("1", None, None) == 1
+        assert ty.convert("7", None, None) == 7
+>       with pytest.raises(click.BadParameter, match="is not a valid step of 2 from 1"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid step of 2 from 1'
+E         Actual message: '4 is a valid step of 2 from 1.'
+
+tests/test_harbor_feature.py:23: AssertionError
+__________________________ test_clamp_moves_onto_grid __________________________
+
+    def test_clamp_moves_onto_grid():
+        ty = click.IntRange(0, 10, step=3, clamp=True)
+        assert ty.convert("50", None, None) == 9
+        assert ty.convert("-5", None, None) == 0
+>       with pytest.raises(click.BadParameter, match="is not a valid step"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is not a valid step'
+E         Actual message: '4 is a valid step of 3 from 0.'
+
+tests/test_harbor_feature.py:52: AssertionError
+__________________________ test_step_in_help_and_cli ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fa5f8bddd30>
+
+    def test_step_in_help_and_cli(runner):
+        @click.command()
+        @click.option("--port", type=click.IntRange(8000, 8100, step=10), show_default=True)
+        def cli(port):
+            click.echo(port)
+    
+        result = runner.invoke(cli, ["--help"])
+        assert "8000<=x<=8100, step 10" in result.output
+    
+        result = runner.invoke(cli, ["--port", "8030"])
+        assert result.exit_code == 0
+        assert result.output == "8030\n"
+    
+        result = runner.invoke(cli, ["--port", "8035"])
+        assert result.exit_code == 2
+>       assert "8035 is not a valid step of 10 from 8000." in result.output
+E       assert '8035 is not a valid step of 10 from 8000.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--port': 8035 is a valid step of 10 from 8000.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--port': 8035 is a valid step of 10 from 8000.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_step_rejects_values_off_grid - Asse...
+FAILED tests/test_harbor_feature.py::test_step_grid_starts_at_min - Assertion...
+FAILED tests/test_harbor_feature.py::test_clamp_moves_onto_grid - AssertionEr...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - assert '8035...
+4 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.99s
+pytest exit code: 1

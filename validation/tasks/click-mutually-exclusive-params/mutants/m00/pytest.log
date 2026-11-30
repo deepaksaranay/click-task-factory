@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_info_dict.py ___________________
+tests/test_info_dict.py:68: in <module>
+    click.Command("hello", params=[NUMBER_OPTION[0]]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1087: in __init__
+    for group in mutually_exclusive and ():
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not iterable
+=========================== short test summary info ============================
+ERROR tests/test_info_dict.py - TypeError: 'NoneType' object is not iterable
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 2.21s
+pytest exit code: 2

@@ -1,0 +1,39 @@
+Applied reference solution for click-command-aliases
+
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            seen["invoked"] = ctx.invoked_subcommand
+    
+        @cli.command(aliases=["ls"])
+        @click.pass_context
+        def list_items(ctx):
+            seen["info_name"] = ctx.info_name
+    
+        result = runner.invoke(cli, ["ls"])
+        assert result.exit_code == 0, result.output
+>       assert seen == {"invoked": "list-items", "info_name": "list-items"}
+E       AssertionError: assert {'invoked': '...o_name': 'ls'} == {'invoked': '... 'list-items'}
+E         
+E         Differing items:
+E         {'invoked': 'ls'} != {'invoked': 'list-items'}
+E         {'info_name': 'ls'} != {'info_name': 'list-items'}
+E         Use -v to get more diff
+
+tests/test_harbor_feature.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name
+1 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.67s
+pytest exit code: 1
+{
+  "reward": 0.9090909090909091,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 10,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name"
+  ]
+}

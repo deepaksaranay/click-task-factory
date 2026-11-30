@@ -1,0 +1,244 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x................F...................... [ 11%]
+.......................................................................F [ 14%]
+FF...................................................................... [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+......................................FF.F.....F........................ [ 29%]
+.................F...................................................... [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...............................................sssssssssssssssssssss.... [ 64%]
+..............ss........................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..................s..................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_group_with_args[args1-0-Show this message and exit.] ___________
+
+runner = <click.testing.CliRunner object at 0x7f69f3425780>
+args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
+
+    @pytest.mark.parametrize(
+        ("args", "exit_code", "expect"),
+        [
+            (["obj1"], 2, "Error: Missing command."),
+            (["obj1", "--help"], 0, "Show this message and exit."),
+            (["obj1", "move"], 0, "obj=obj1\nmove\n"),
+            ([], 2, "Show this message and exit."),
+        ],
+    )
+    def test_group_with_args(runner, args, exit_code, expect):
+        @click.group()
+        @click.argument("obj")
+        def cli(obj):
+            click.echo(f"obj={obj}")
+    
+        @cli.command()
+        def move():
+            click.echo("move")
+    
+        result = runner.invoke(cli, args)
+>       assert result.exit_code == exit_code
+E       assert 1 == 0
+E        +  where 1 = <Result KeyError(None)>.exit_code
+
+tests/test_commands.py:140: AssertionError
+_____________________________ test_unknown_command _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f69f8a96190>
+
+    def test_unknown_command(runner):
+        result = runner.invoke(click.Group(), "unknown")
+        assert result.exception
+>       assert "No such command 'unknown'." in result.output
+E       assert "No such command 'unknown'." in ''
+E        +  where '' = <Result KeyError(None)>.output
+
+tests/test_commands.py:689: AssertionError
+__________ test_suggest_possible_commands[pause-Did you mean 'push'?] __________
+
+runner = <click.testing.CliRunner object at 0x7f69f8a95fd0>, value = 'pause'
+expect = "Did you mean 'push'?"
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("pause", "Did you mean 'push'?"),
+            ("decline", "(Did you mean one of: 'declare', 'refine'?)"),
+        ],
+    )
+    def test_suggest_possible_commands(runner, value, expect):
+        cli = click.Group()
+    
+        @cli.command()
+        def push():
+            pass
+    
+        @cli.command()
+        def declare():
+            pass
+    
+        @cli.command()
+        def refine():
+            pass
+    
+        result = runner.invoke(cli, [value])
+>       assert expect in result.output
+E       assert "Did you mean 'push'?" in ''
+E        +  where '' = <Result KeyError(None)>.output
+
+tests/test_commands.py:715: AssertionError
+_ test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)] _
+
+runner = <click.testing.CliRunner object at 0x7f69f8a96dd0>, value = 'decline'
+expect = "(Did you mean one of: 'declare', 'refine'?)"
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("pause", "Did you mean 'push'?"),
+            ("decline", "(Did you mean one of: 'declare', 'refine'?)"),
+        ],
+    )
+    def test_suggest_possible_commands(runner, value, expect):
+        cli = click.Group()
+    
+        @cli.command()
+        def push():
+            pass
+    
+        @cli.command()
+        def declare():
+            pass
+    
+        @cli.command()
+        def refine():
+            pass
+    
+        result = runner.invoke(cli, [value])
+>       assert expect in result.output
+E       assert "(Did you mean one of: 'declare', 'refine'?)" in ''
+E        +  where '' = <Result KeyError(None)>.output
+
+tests/test_commands.py:715: AssertionError
+___________________ test_invoke_by_primary_name_and_aliases ____________________
+
+runner = <click.testing.CliRunner object at 0x7f69f8bec590>
+
+    def test_invoke_by_primary_name_and_aliases(runner):
+        cli = make_cli()
+        for name in ("remove", "rm", "del"):
+            result = runner.invoke(cli, [name, "x"])
+>           assert result.exit_code == 0, result.output
+E           AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E             Try 'cli --help' for help.
+E             
+E             Error: No such command 'rm'.
+E             
+E           assert 2 == 0
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_harbor_feature.py:35: AssertionError
+_______________________ test_get_command_resolves_alias ________________________
+
+    def test_get_command_resolves_alias():
+        cli = make_cli()
+        with click.Context(cli) as ctx:
+>           assert cli.get_command(ctx, "rm") is cli.commands["remove"]
+E           AssertionError: assert None is <Command remove>
+E            +  where None = get_command(<click.core.Context object at 0x7f69f92216d0>, 'rm')
+E            +    where get_command = <Group cli>.get_command
+
+tests/test_harbor_feature.py:42: AssertionError
+___________________ test_invoked_subcommand_is_primary_name ____________________
+
+runner = <click.testing.CliRunner object at 0x7f69f8d470e0>
+
+    def test_invoked_subcommand_is_primary_name(runner):
+        seen = {}
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            seen["invoked"] = ctx.invoked_subcommand
+    
+        @cli.command(aliases=["ls"])
+        @click.pass_context
+        def list_items(ctx):
+            seen["info_name"] = ctx.info_name
+    
+        result = runner.invoke(cli, ["ls"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'ls'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_harbor_feature.py:66: AssertionError
+______________________ test_unknown_command_still_errors _______________________
+
+runner = <click.testing.CliRunner object at 0x7f69f8c364a0>
+
+    def test_unknown_command_still_errors(runner):
+        result = runner.invoke(make_cli(), ["r"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result KeyError(None)>.exit_code
+
+tests/test_harbor_feature.py:106: AssertionError
+__________________________ test_command_normalization __________________________
+
+runner = <click.testing.CliRunner object at 0x7f69f8c4ce50>
+
+    def test_command_normalization(runner):
+        @click.group(context_settings=CONTEXT_SETTINGS)
+        def cli():
+            pass
+    
+        @cli.command()
+        def foo():
+            click.echo("here!")
+    
+        result = runner.invoke(cli, ["FOO"])
+>       assert result.output == "here!\n"
+E       AssertionError: assert '' == 'here!\n'
+E         
+E         - here!
+
+tests/test_normalization.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
+FAILED tests/test_commands.py::test_unknown_command - assert "No such command...
+FAILED tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]
+FAILED tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]
+FAILED tests/test_harbor_feature.py::test_invoke_by_primary_name_and_aliases
+FAILED tests/test_harbor_feature.py::test_get_command_resolves_alias - Assert...
+FAILED tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name
+FAILED tests/test_harbor_feature.py::test_unknown_command_still_errors - asse...
+FAILED tests/test_normalization.py::test_command_normalization - AssertionErr...
+9 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.17s
+pytest exit code: 1

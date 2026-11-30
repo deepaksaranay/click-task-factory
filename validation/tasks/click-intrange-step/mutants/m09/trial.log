@@ -1,0 +1,49 @@
+Applied reference solution for click-intrange-step
+
+        ],
+    )
+    def test_range_fail(type, value, expect):
+        with pytest.raises(click.BadParameter) as exc_info:
+            type.convert(value, None, None)
+    
+>       assert expect in exc_info.value.message
+E       AssertionError: assert '6 is not in the range x<=5.' in '6 is not in the range x<=5, step None.'
+E        +  where '6 is not in the range x<=5, step None.' = BadParameter('6 is not in the range x<=5, step None.').message
+E        +    where BadParameter('6 is not in the range x<=5, step None.') = <ExceptionInfo BadParameter('6 is not in the range x<=5, step None.') tblen=4>.value
+
+tests/test_types/test_IntRange.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_describe_and_repr - AssertionError:...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - AssertionErr...
+FAILED tests/test_options.py::test_counting - assert "Invalid value for '-v':...
+FAILED tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type1-1<x<32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type2-x>=1] - A...
+FAILED tests/test_options.py::test_intrange_default_help_text[type3-x<=32] - ...
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type1-4-4 is not in the range x>=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type2-6-6 is not in the range x<=5.]
+10 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.10s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 11,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 8,
+  "pass_to_pass_failed_examples": [
+    "tests/test_options.py::test_counting",
+    "tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]",
+    "tests/test_options.py::test_intrange_default_help_text[type1-1<x<32]",
+    "tests/test_options.py::test_intrange_default_help_text[type2-x>=1]",
+    "tests/test_options.py::test_intrange_default_help_text[type3-x<=32]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type1-4-4 is not in the range x>=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type2-6-6 is not in the range x<=5.]"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_describe_and_repr",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli"
+  ]
+}

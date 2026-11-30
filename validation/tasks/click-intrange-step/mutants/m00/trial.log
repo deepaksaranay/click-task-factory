@@ -1,0 +1,56 @@
+Applied reference solution for click-intrange-step
+
+E       AssertionError: assert '0<=x<5' in '5 is not in the range 0<x<5.'
+E        +  where '5 is not in the range 0<x<5.' = BadParameter('5 is not in the range 0<x<5.').message
+E        +    where BadParameter('5 is not in the range 0<x<5.') = <ExceptionInfo BadParameter('5 is not in the range 0<x<5.') tblen=4>.value
+
+tests/test_types/test_IntRange.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]
+FAILED tests/test_harbor_feature.py::test_step_accepts_values_on_grid - click...
+FAILED tests/test_harbor_feature.py::test_step_rejects_values_off_grid - Asse...
+FAILED tests/test_harbor_feature.py::test_step_grid_starts_at_min - click.exc...
+FAILED tests/test_harbor_feature.py::test_clamp_moves_onto_grid - AssertionEr...
+FAILED tests/test_harbor_feature.py::test_describe_and_repr - AssertionError:...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - AssertionErr...
+FAILED tests/test_harbor_feature.py::test_step_of_one_accepts_every_integer
+FAILED tests/test_info_dict.py::test_parameter[IntRange ParamType] - Assertio...
+FAILED tests/test_options.py::test_counting - assert "Invalid value for '-v':...
+FAILED tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type2-x>=1] - A...
+FAILED tests/test_types/test_IntRange.py::test_range[type1-5-5] - click.excep...
+FAILED tests/test_types/test_IntRange.py::test_range[type5--1-0] - AssertionE...
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type1-4-4 is not in the range x>=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type4-5-0<=x<5] - A...
+17 failed, 2430 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.96s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 6,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 10,
+  "pass_to_pass_failed_examples": [
+    "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]",
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]",
+    "tests/test_options.py::test_counting",
+    "tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]",
+    "tests/test_options.py::test_intrange_default_help_text[type2-x>=1]",
+    "tests/test_types/test_IntRange.py::test_range[type1-5-5]",
+    "tests/test_types/test_IntRange.py::test_range[type5--1-0]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type1-4-4 is not in the range x>=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type4-5-0<=x<5]"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_clamp_moves_onto_grid",
+    "tests/test_harbor_feature.py::test_describe_and_repr",
+    "tests/test_harbor_feature.py::test_step_accepts_values_on_grid",
+    "tests/test_harbor_feature.py::test_step_grid_starts_at_min",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli",
+    "tests/test_harbor_feature.py::test_step_of_one_accepts_every_integer",
+    "tests/test_harbor_feature.py::test_step_rejects_values_off_grid"
+  ]
+}

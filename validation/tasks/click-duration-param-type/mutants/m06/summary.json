@@ -1,0 +1,13 @@
+{
+  "reward": 0.9333333333333333,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 28,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_bounds",
+    "tests/test_harbor_feature.py::test_duration_equal_bounds_allowed"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "tasks": [
+    "click-duration-param-type",
+    "click-command-aliases",
+    "click-prompt-max-attempts",
+    "click-mutually-exclusive-params",
+    "click-intrange-step"
+  ],
+  "categories": {
+    "click-duration-param-type": "new-param-type",
+    "click-command-aliases": "command-dispatch",
+    "click-prompt-max-attempts": "interactive-io",
+    "click-mutually-exclusive-params": "command-validation",
+    "click-intrange-step": "param-type-behaviour"
+  },
+  "instruction_similarity_matrix": [
+    [
+      1.0,
+      0.059,
+      0.095,
+      0.069,
+      0.136
+    ],
+    [
+      0.059,
+      1.0,
+      0.062,
+      0.287,
+      0.027
+    ],
+    [
+      0.095,
+      0.062,
+      1.0,
+      0.086,
+      0.066
+    ],
+    [
+      0.069,
+      0.287,
+      0.086,
+      1.0,
+      0.036
+    ],
+    [
+      0.136,
+      0.027,
+      0.066,
+      0.036,
+      1.0
+    ]
+  ],
+  "pairs": [
+    {
+      "a": "click-duration-param-type",
+      "b": "click-command-aliases",
+      "instruction_cosine": 0.059,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-duration-param-type",
+      "b": "click-prompt-max-attempts",
+      "instruction_cosine": 0.095,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-duration-param-type",
+      "b": "click-mutually-exclusive-params",
+      "instruction_cosine": 0.069,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-duration-param-type",
+      "b": "click-intrange-step",
+      "instruction_cosine": 0.136,
+      "touched_files_jaccard": 0.5,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-prompt-max-attempts",
+      "instruction_cosine": 0.062,
+      "touched_files_jaccard": 0.5,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-mutually-exclusive-params",
+      "instruction_cosine": 0.287,
+      "touched_files_jaccard": 1.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-intrange-step",
+      "instruction_cosine": 0.027,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-prompt-max-attempts",
+      "b": "click-mutually-exclusive-params",
+      "instruction_cosine": 0.086,
+      "touched_files_jaccard": 0.5,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-prompt-max-attempts",
+      "b": "click-intrange-step",
+      "instruction_cosine": 0.066,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    },
+    {
+      "a": "click-mutually-exclusive-params",
+      "b": "click-intrange-step",
+      "instruction_cosine": 0.036,
+      "touched_files_jaccard": 0.0,
+      "new_symbols_overlap": []
+    }
+  ],
+  "max_instruction_cosine": 0.287
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "src/click/termui.py",
+    "line": 258,
+    "original": "    if max_attempts is not None and max_attempts < 1:",
+    "mutated": "    if max_attempts is not None and max_attempts <= 1:",
+    "operator": "< -> <=",
+    "reward": 0.75,
+    "killed": true
+  },
+  {
+    "file": "src/click/termui.py",
+    "line": 259,
+    "original": "        raise ValueError(\"'max_attempts' must be at least 1.\")",
+    "mutated": "        pass",
+    "operator": "statement deletion",
+    "reward": 0.75,
+    "killed": true
+  },
+  {
+    "file": "src/click/termui.py",
+    "line": 265,
+    "original": "        failed_attempts += 1",
+    "mutated": "        failed_attempts += 2",
+    "operator": "\\+= 1\\b -> += 2",
+    "reward": 0.625,
+    "killed": true
+  },
+  {
+    "file": "src/click/termui.py",
+    "line": 267,
+    "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+    "mutated": "        if max_attempts is not None and failed_attempts > max_attempts:",
+    "operator": ">= -> >",
+    "reward": 0.625,
+    "killed": true
+  },
+  {
+    "file": "src/click/termui.py",
+    "line": 269,
+    "original": "            raise Abort()",
+    "mutated": "            pass",
+    "operator": "statement deletion",
+    "reward": 0.75,
+    "killed": true
+  }
+]

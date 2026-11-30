@@ -1,0 +1,292 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+...........................................FF...F....................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.................................................sssssssssssssssssssss.. [ 64%]
+................ss...................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+....................s................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+__________________________ test_defaults_do_not_count __________________________
+
+runner = <click.testing.CliRunner object at 0x7f8d45d64210>
+
+    def test_defaults_do_not_count(runner):
+>       @click.command(mutually_exclusive=[("a", "b")])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, name = 'cli', context_settings = {}
+callback = <function test_defaults_do_not_count.<locals>.cli at 0x7f8d40312a20>
+params = [<Option a>, <Option b>], help = None, epilog = None, short_help = None
+options_metavar = '[OPTIONS]', add_help_option = True, no_args_is_help = False
+hidden = False, deprecated = False, mutually_exclusive = [('a', 'b')]
+
+    def __init__(
+        self,
+        name: str | None,
+        context_settings: cabc.MutableMapping[str, t.Any] | None = None,
+        callback: t.Callable[..., t.Any] | None = None,
+        params: list[Parameter] | None = None,
+        help: str | None = None,
+        epilog: str | None = None,
+        short_help: str | None = None,
+        options_metavar: str | None = "[OPTIONS]",
+        add_help_option: bool = True,
+        no_args_is_help: bool = False,
+        hidden: bool = False,
+        deprecated: bool | str = False,
+        mutually_exclusive: cabc.Sequence[cabc.Sequence[str]] | None = None,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+        #: on a :class:`Group` the group will default the command name
+        #: with this information.  You should instead use the
+        #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+        self.name = name
+    
+        if context_settings is None:
+            context_settings = {}
+    
+        #: an optional dictionary with defaults passed to the context.
+        self.context_settings = context_settings
+    
+        #: the callback to execute when the command fires.  This might be
+        #: `None` in which case nothing happens.
+        self.callback = callback
+        #: the list of parameters for this command in the order they
+        #: should show up in the help page and execute.  Eager parameters
+        #: will automatically be handled before non eager ones.
+        self.params = params or []
+        self.help = help
+        self.epilog = epilog
+        self.options_metavar = options_metavar
+        self.short_help = short_help
+        self.add_help_option = add_help_option
+        self._help_option = None
+        self.no_args_is_help = no_args_is_help
+        self.hidden = hidden
+        self.deprecated = deprecated
+    
+        #: Groups of parameter names of which at most one may be given
+        #: explicitly (on the command line or through an environment
+        #: variable) in a single invocation.
+        self.mutually_exclusive: list[tuple[str, ...]] = []
+        param_names = {param.name for param in self.params}
+    
+        for group in mutually_exclusive or ():
+            names = tuple(group)
+    
+            if len(names) <= 2:
+>               raise ValueError(
+                    "A mutually exclusive group needs at least two parameters."
+                )
+E               ValueError: A mutually exclusive group needs at least two parameters.
+
+src/click/core.py:1091: ValueError
+_____________________________ test_argument_label ______________________________
+
+runner = <click.testing.CliRunner object at 0x7f8d45cbaba0>
+
+    def test_argument_label(runner):
+>       @click.command(mutually_exclusive=[("src", "url")])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, name = 'cli', context_settings = {}
+callback = <function test_argument_label.<locals>.cli at 0x7f8d40385ee0>
+params = [<Argument src>, <Option url>], help = None, epilog = None
+short_help = None, options_metavar = '[OPTIONS]', add_help_option = True
+no_args_is_help = False, hidden = False, deprecated = False
+mutually_exclusive = [('src', 'url')]
+
+    def __init__(
+        self,
+        name: str | None,
+        context_settings: cabc.MutableMapping[str, t.Any] | None = None,
+        callback: t.Callable[..., t.Any] | None = None,
+        params: list[Parameter] | None = None,
+        help: str | None = None,
+        epilog: str | None = None,
+        short_help: str | None = None,
+        options_metavar: str | None = "[OPTIONS]",
+        add_help_option: bool = True,
+        no_args_is_help: bool = False,
+        hidden: bool = False,
+        deprecated: bool | str = False,
+        mutually_exclusive: cabc.Sequence[cabc.Sequence[str]] | None = None,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+        #: on a :class:`Group` the group will default the command name
+        #: with this information.  You should instead use the
+        #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+        self.name = name
+    
+        if context_settings is None:
+            context_settings = {}
+    
+        #: an optional dictionary with defaults passed to the context.
+        self.context_settings = context_settings
+    
+        #: the callback to execute when the command fires.  This might be
+        #: `None` in which case nothing happens.
+        self.callback = callback
+        #: the list of parameters for this command in the order they
+        #: should show up in the help page and execute.  Eager parameters
+        #: will automatically be handled before non eager ones.
+        self.params = params or []
+        self.help = help
+        self.epilog = epilog
+        self.options_metavar = options_metavar
+        self.short_help = short_help
+        self.add_help_option = add_help_option
+        self._help_option = None
+        self.no_args_is_help = no_args_is_help
+        self.hidden = hidden
+        self.deprecated = deprecated
+    
+        #: Groups of parameter names of which at most one may be given
+        #: explicitly (on the command line or through an environment
+        #: variable) in a single invocation.
+        self.mutually_exclusive: list[tuple[str, ...]] = []
+        param_names = {param.name for param in self.params}
+    
+        for group in mutually_exclusive or ():
+            names = tuple(group)
+    
+            if len(names) <= 2:
+>               raise ValueError(
+                    "A mutually exclusive group needs at least two parameters."
+                )
+E               ValueError: A mutually exclusive group needs at least two parameters.
+
+src/click/core.py:1091: ValueError
+_____________________________ test_works_on_groups _____________________________
+
+runner = <click.testing.CliRunner object at 0x7f8d45ab3a10>
+
+    def test_works_on_groups(runner):
+>       @click.group(mutually_exclusive=[("quiet", "loud")])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_harbor_feature.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1799: in __init__
+    super().__init__(name, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Group cli>, name = 'cli', context_settings = {}
+callback = <function test_works_on_groups.<locals>.cli at 0x7f8d40312c00>
+params = [<Option quiet>, <Option loud>], help = None, epilog = None
+short_help = None, options_metavar = '[OPTIONS]', add_help_option = True
+no_args_is_help = False, hidden = False, deprecated = False
+mutually_exclusive = [('quiet', 'loud')]
+
+    def __init__(
+        self,
+        name: str | None,
+        context_settings: cabc.MutableMapping[str, t.Any] | None = None,
+        callback: t.Callable[..., t.Any] | None = None,
+        params: list[Parameter] | None = None,
+        help: str | None = None,
+        epilog: str | None = None,
+        short_help: str | None = None,
+        options_metavar: str | None = "[OPTIONS]",
+        add_help_option: bool = True,
+        no_args_is_help: bool = False,
+        hidden: bool = False,
+        deprecated: bool | str = False,
+        mutually_exclusive: cabc.Sequence[cabc.Sequence[str]] | None = None,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+        #: on a :class:`Group` the group will default the command name
+        #: with this information.  You should instead use the
+        #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+        self.name = name
+    
+        if context_settings is None:
+            context_settings = {}
+    
+        #: an optional dictionary with defaults passed to the context.
+        self.context_settings = context_settings
+    
+        #: the callback to execute when the command fires.  This might be
+        #: `None` in which case nothing happens.
+        self.callback = callback
+        #: the list of parameters for this command in the order they
+        #: should show up in the help page and execute.  Eager parameters
+        #: will automatically be handled before non eager ones.
+        self.params = params or []
+        self.help = help
+        self.epilog = epilog
+        self.options_metavar = options_metavar
+        self.short_help = short_help
+        self.add_help_option = add_help_option
+        self._help_option = None
+        self.no_args_is_help = no_args_is_help
+        self.hidden = hidden
+        self.deprecated = deprecated
+    
+        #: Groups of parameter names of which at most one may be given
+        #: explicitly (on the command line or through an environment
+        #: variable) in a single invocation.
+        self.mutually_exclusive: list[tuple[str, ...]] = []
+        param_names = {param.name for param in self.params}
+    
+        for group in mutually_exclusive or ():
+            names = tuple(group)
+    
+            if len(names) <= 2:
+>               raise ValueError(
+                    "A mutually exclusive group needs at least two parameters."
+                )
+E               ValueError: A mutually exclusive group needs at least two parameters.
+
+src/click/core.py:1091: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_defaults_do_not_count - ValueError:...
+FAILED tests/test_harbor_feature.py::test_argument_label - ValueError: A mutu...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - ValueError: A mut...
+3 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.86s
+pytest exit code: 1

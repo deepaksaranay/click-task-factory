@@ -1,0 +1,21 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 7,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 5,
+  "pass_to_pass_failed_examples": [
+    "tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]",
+    "tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]",
+    "tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]",
+    "tests/test_commands.py::test_unknown_command",
+    "tests/test_normalization.py::test_command_normalization"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_get_command_resolves_alias",
+    "tests/test_harbor_feature.py::test_invoke_by_primary_name_and_aliases",
+    "tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name",
+    "tests/test_harbor_feature.py::test_unknown_command_still_errors"
+  ]
+}

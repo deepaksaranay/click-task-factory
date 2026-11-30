@@ -1,0 +1,41 @@
+Applied reference solution for click-prompt-max-attempts
+
+_________________ test_confirmation_mismatch_counts_as_attempt _________________
+
+runner = <click.testing.CliRunner object at 0x7f8467d6ec10>
+
+    def test_confirmation_mismatch_counts_as_attempt(runner):
+        @click.command()
+        def cli():
+            value = click.prompt("Password", confirmation_prompt=True, max_attempts=2)
+            click.echo(f"pw={value}")
+    
+        result = runner.invoke(cli, input="a\nb\nc\nd\n")
+        assert result.exit_code == 1
+>       assert result.output.count("The two entered values do not match.") == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = <built-in method count of str object at 0x7f8461f6fe10>('The two entered values do not match.')
+E        +    where <built-in method count of str object at 0x7f8461f6fe10> = 'Password: a\nRepeat for confirmation: b\nError: The two entered values do not match.\nError: Too many invalid attempts.\nAborted!\n'.count
+E        +      where 'Password: a\nRepeat for confirmation: b\nError: The two entered values do not match.\nError: Too many invalid attempts.\nAborted!\n' = <Result SystemExit(1)>.output
+
+tests/test_harbor_feature.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts - ...
+FAILED tests/test_harbor_feature.py::test_prompt_succeeds_before_limit - Asse...
+FAILED tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt
+3 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.52s
+pytest exit code: 1
+{
+  "reward": 0.625,
+  "fail_to_pass_total": 8,
+  "fail_to_pass_passed": 5,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_confirmation_mismatch_counts_as_attempt",
+    "tests/test_harbor_feature.py::test_prompt_aborts_after_max_attempts",
+    "tests/test_harbor_feature.py::test_prompt_succeeds_before_limit"
+  ]
+}

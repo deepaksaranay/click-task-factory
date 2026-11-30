@@ -1,0 +1,42 @@
+Applied reference solution for click-mutually-exclusive-params
+
+    def test_works_on_groups(runner):
+        @click.group(mutually_exclusive=[("quiet", "loud")])
+        @click.option("--quiet", is_flag=True)
+        @click.option("--loud", is_flag=True)
+        def cli(quiet, loud):
+            pass
+    
+        @cli.command()
+        def sub():
+            click.echo("sub")
+    
+        result = runner.invoke(cli, ["--quiet", "--loud", "sub"])
+        assert result.exit_code == 2
+>       assert "Options --quiet and --loud are mutually exclusive." in result.output
+E       assert 'Options --quiet and --loud are mutually exclusive.' in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Options --quiet or --loud are mutually exclusive.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Options --quiet or --loud are mutually exclusive.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_two_options_conflict - assert 'Opti...
+FAILED tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order
+FAILED tests/test_harbor_feature.py::test_argument_label - assert 'Options SR...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - assert 'Options -...
+4 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.71s
+pytest exit code: 1
+{
+  "reward": 0.6923076923076923,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 9,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order",
+    "tests/test_harbor_feature.py::test_two_options_conflict",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

@@ -1,0 +1,42 @@
+Applied reference solution for click-intrange-step
+
+        @click.option("--port", type=click.IntRange(8000, 8100, step=10), show_default=True)
+        def cli(port):
+            click.echo(port)
+    
+        result = runner.invoke(cli, ["--help"])
+        assert "8000<=x<=8100, step 10" in result.output
+    
+        result = runner.invoke(cli, ["--port", "8030"])
+        assert result.exit_code == 0
+        assert result.output == "8030\n"
+    
+        result = runner.invoke(cli, ["--port", "8035"])
+        assert result.exit_code == 2
+>       assert "8035 is not a valid step of 10 from 8000." in result.output
+E       assert '8035 is not a valid step of 10 from 8000.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--port': 8035 is a valid step of 10 from 8000.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--port': 8035 is a valid step of 10 from 8000.\n" = <Result SystemExit(2)>.output
+
+tests/test_harbor_feature.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_step_rejects_values_off_grid - Asse...
+FAILED tests/test_harbor_feature.py::test_step_grid_starts_at_min - Assertion...
+FAILED tests/test_harbor_feature.py::test_clamp_moves_onto_grid - AssertionEr...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - assert '8035...
+4 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.99s
+pytest exit code: 1
+{
+  "reward": 0.6923076923076923,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 9,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_clamp_moves_onto_grid",
+    "tests/test_harbor_feature.py::test_step_grid_starts_at_min",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli",
+    "tests/test_harbor_feature.py::test_step_rejects_values_off_grid"
+  ]
+}

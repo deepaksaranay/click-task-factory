@@ -1,0 +1,39 @@
+Applied reference solution for click-intrange-step
+
+    def convert(
+        self,
+        value: t.SupportsInt | t.SupportsIndex,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> int:
+        rv = super().convert(value, param, ctx)
+    
+        if self.step is not None:
+            base = self._step_base()
+    
+            if self.clamp and rv != IntParamType.convert(self, value, param, ctx):
+                # The value was clamped to a boundary. Move it inwards onto
+                # the step grid so the clamped value is still accepted.
+                rv -= (rv - base) % self.step
+    
+>           if (rv - base) % self.step != 0:
+                ^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'int' and 'NoneType'
+
+src/click/types.py:809: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_step_without_min_uses_zero - TypeEr...
+1 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.37s
+pytest exit code: 1
+{
+  "reward": 0.9230769230769231,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 12,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_step_without_min_uses_zero"
+  ]
+}

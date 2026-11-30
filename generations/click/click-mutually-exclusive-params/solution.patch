@@ -1,0 +1,81 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9067f24 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[cabc.Sequence[str]] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1077,6 +1078,58 @@ class Command:
+         self.hidden = hidden
+         self.deprecated = deprecated
+ 
++        #: Groups of parameter names of which at most one may be given
++        #: explicitly (on the command line or through an environment
++        #: variable) in a single invocation.
++        self.mutually_exclusive: list[tuple[str, ...]] = []
++        param_names = {param.name for param in self.params}
++
++        for group in mutually_exclusive or ():
++            names = tuple(group)
++
++            if len(names) < 2:
++                raise ValueError(
++                    "A mutually exclusive group needs at least two parameters."
++                )
++
++            unknown = [name for name in names if name not in param_names]
++
++            if unknown:
++                raise ValueError(
++                    "Unknown parameter in mutually exclusive group:"
++                    f" {', '.join(unknown)}."
++                )
++
++            self.mutually_exclusive.append(names)
++
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        by_name = {param.name: param for param in self.params}
++
++        for group in self.mutually_exclusive:
++            given = [
++                name for name in group if ctx.get_parameter_source(name) in explicit
++            ]
++
++            if len(given) < 2:
++                continue
++
++            labels = []
++
++            for name in given:
++                param = by_name[name]
++
++                if isinstance(param, Option):
++                    labels.append(param.opts[0])
++                else:
++                    labels.append(param.human_readable_name)
++
++            joined = f"{', '.join(labels[:-1])} and {labels[-1]}"
++            raise UsageError(
++                _("Options {names} are mutually exclusive.").format(names=joined),
++                ctx=ctx,
++            )
++
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+             "name": self.name,
+@@ -1384,6 +1437,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if self.mutually_exclusive and not ctx.resilient_parsing:
++            self._check_mutually_exclusive(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(

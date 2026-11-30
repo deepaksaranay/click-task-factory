@@ -1,0 +1,14 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 12,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 1,
+  "pass_to_pass_failed_examples": [
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_info_dict_includes_step_only_when_set"
+  ]
+}

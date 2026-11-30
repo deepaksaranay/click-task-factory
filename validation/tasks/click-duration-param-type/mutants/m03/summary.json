@@ -1,0 +1,19 @@
+{
+  "reward": 0.7333333333333333,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 22,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_invalid_on_command_line",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[-5]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1 h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1.h]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[1h 30m]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[5x]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[abc]",
+    "tests/test_harbor_feature.py::test_duration_rejects_invalid_values[h]"
+  ]
+}

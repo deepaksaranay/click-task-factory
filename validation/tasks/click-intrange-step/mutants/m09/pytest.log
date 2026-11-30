@@ -1,0 +1,272 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+..............................................F.F....................... [ 29%]
+..........................................F............................. [ 32%]
+........................................................................ [ 34%]
+....................................FFFF................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.................................................sssssssssssssssssssss.. [ 64%]
+................ss...................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+....................s.................................FFF............... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+____________________________ test_describe_and_repr ____________________________
+
+    def test_describe_and_repr():
+        ty = click.IntRange(0, 100, step=5)
+>       assert ty._describe_range() == "0<=x<=100, step 5"
+E       AssertionError: assert '0<=x<=100' == '0<=x<=100, step 5'
+E         
+E         - 0<=x<=100, step 5
+E         + 0<=x<=100
+
+tests/test_harbor_feature.py:64: AssertionError
+__________________________ test_step_in_help_and_cli ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fb8aee881a0>
+
+    def test_step_in_help_and_cli(runner):
+        @click.command()
+        @click.option("--port", type=click.IntRange(8000, 8100, step=10), show_default=True)
+        def cli(port):
+            click.echo(port)
+    
+        result = runner.invoke(cli, ["--help"])
+>       assert "8000<=x<=8100, step 10" in result.output
+E       AssertionError: assert '8000<=x<=8100, step 10' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --port INTEGER RANGE  [8000<=x<=8100]\n  --help                Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --port INTEGER RANGE  [8000<=x<=8100]\n  --help                Show this message and exit.\n' = <Result okay>.output
+
+tests/test_harbor_feature.py:80: AssertionError
+________________________________ test_counting _________________________________
+
+runner = <click.testing.CliRunner object at 0x7fb8aefbc4b0>
+
+    def test_counting(runner):
+        @click.command()
+        @click.option("-v", count=True, help="Verbosity", type=click.IntRange(0, 3))
+        def cli(v):
+            click.echo(f"verbosity={v:d}")
+    
+        result = runner.invoke(cli, ["-vvv"])
+        assert not result.exception
+        assert result.output == "verbosity=3\n"
+    
+        result = runner.invoke(cli, ["-vvvv"])
+        assert result.exception
+>       assert "Invalid value for '-v': 4 is not in the range 0<=x<=3." in result.output
+E       assert "Invalid value for '-v': 4 is not in the range 0<=x<=3." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '-v': 4 is not in the range 0<=x<=3, step None.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '-v': 4 is not in the range 0<=x<=3, step None.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:164: AssertionError
+_______________ test_intrange_default_help_text[type0-1<=x<=32] ________________
+
+type = <IntRange 1<=x<=32, step None>, expect = '1<=x<=32'
+
+    @pytest.mark.parametrize(
+        ("type", "expect"),
+        [
+            (click.IntRange(1, 32), "1<=x<=32"),
+            (click.IntRange(1, 32, min_open=True, max_open=True), "1<x<32"),
+            (click.IntRange(1), "x>=1"),
+            (click.IntRange(max=32), "x<=32"),
+        ],
+    )
+    def test_intrange_default_help_text(type, expect):
+        option = click.Option(["--num"], type=type, show_default=True, default=2)
+        context = click.Context(click.Command("test"))
+>       assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E       AssertionError: assert {'default': '...2, step None'} == {'default': '...': '1<=x<=32'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'range': '1<=x<=32, step None'} != {'range': '1<=x<=32'}
+E         Use -v to get more diff
+
+tests/test_options.py:766: AssertionError
+________________ test_intrange_default_help_text[type1-1<x<32] _________________
+
+type = <IntRange 1<x<32, step None>, expect = '1<x<32'
+
+    @pytest.mark.parametrize(
+        ("type", "expect"),
+        [
+            (click.IntRange(1, 32), "1<=x<=32"),
+            (click.IntRange(1, 32, min_open=True, max_open=True), "1<x<32"),
+            (click.IntRange(1), "x>=1"),
+            (click.IntRange(max=32), "x<=32"),
+        ],
+    )
+    def test_intrange_default_help_text(type, expect):
+        option = click.Option(["--num"], type=type, show_default=True, default=2)
+        context = click.Context(click.Command("test"))
+>       assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E       AssertionError: assert {'default': '...2, step None'} == {'default': '...ge': '1<x<32'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'range': '1<x<32, step None'} != {'range': '1<x<32'}
+E         Use -v to get more diff
+
+tests/test_options.py:766: AssertionError
+_________________ test_intrange_default_help_text[type2-x>=1] __________________
+
+type = <IntRange x>=1, step None>, expect = 'x>=1'
+
+    @pytest.mark.parametrize(
+        ("type", "expect"),
+        [
+            (click.IntRange(1, 32), "1<=x<=32"),
+            (click.IntRange(1, 32, min_open=True, max_open=True), "1<x<32"),
+            (click.IntRange(1), "x>=1"),
+            (click.IntRange(max=32), "x<=32"),
+        ],
+    )
+    def test_intrange_default_help_text(type, expect):
+        option = click.Option(["--num"], type=type, show_default=True, default=2)
+        context = click.Context(click.Command("test"))
+>       assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E       AssertionError: assert {'default': '...1, step None'} == {'default': '...ange': 'x>=1'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'range': 'x>=1, step None'} != {'range': 'x>=1'}
+E         Use -v to get more diff
+
+tests/test_options.py:766: AssertionError
+_________________ test_intrange_default_help_text[type3-x<=32] _________________
+
+type = <IntRange x<=32, step None>, expect = 'x<=32'
+
+    @pytest.mark.parametrize(
+        ("type", "expect"),
+        [
+            (click.IntRange(1, 32), "1<=x<=32"),
+            (click.IntRange(1, 32, min_open=True, max_open=True), "1<x<32"),
+            (click.IntRange(1), "x>=1"),
+            (click.IntRange(max=32), "x<=32"),
+        ],
+    )
+    def test_intrange_default_help_text(type, expect):
+        option = click.Option(["--num"], type=type, show_default=True, default=2)
+        context = click.Context(click.Command("test"))
+>       assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E       AssertionError: assert {'default': '...2, step None'} == {'default': '...nge': 'x<=32'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'range': 'x<=32, step None'} != {'range': 'x<=32'}
+E         Use -v to get more diff
+
+tests/test_options.py:766: AssertionError
+___________ test_range_fail[type0-6-6 is not in the range 0<=x<=5.] ____________
+
+type = <IntRange 0<=x<=5, step None>, value = '6'
+expect = '6 is not in the range 0<=x<=5.'
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "6", "6 is not in the range 0<=x<=5."),
+            (click.IntRange(5), "4", "4 is not in the range x>=5."),
+            (click.IntRange(max=5), "6", "6 is not in the range x<=5."),
+            (click.IntRange(0, 5, min_open=True), 0, "0<x<=5"),
+            (click.IntRange(0, 5, max_open=True), 5, "0<=x<5"),
+        ],
+    )
+    def test_range_fail(type, value, expect):
+        with pytest.raises(click.BadParameter) as exc_info:
+            type.convert(value, None, None)
+    
+>       assert expect in exc_info.value.message
+E       AssertionError: assert '6 is not in the range 0<=x<=5.' in '6 is not in the range 0<=x<=5, step None.'
+E        +  where '6 is not in the range 0<=x<=5, step None.' = BadParameter('6 is not in the range 0<=x<=5, step None.').message
+E        +    where BadParameter('6 is not in the range 0<=x<=5, step None.') = <ExceptionInfo BadParameter('6 is not in the range 0<=x<=5, step None.') tblen=4>.value
+
+tests/test_types/test_IntRange.py:38: AssertionError
+_____________ test_range_fail[type1-4-4 is not in the range x>=5.] _____________
+
+type = <IntRange x>=5, step None>, value = '4'
+expect = '4 is not in the range x>=5.'
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "6", "6 is not in the range 0<=x<=5."),
+            (click.IntRange(5), "4", "4 is not in the range x>=5."),
+            (click.IntRange(max=5), "6", "6 is not in the range x<=5."),
+            (click.IntRange(0, 5, min_open=True), 0, "0<x<=5"),
+            (click.IntRange(0, 5, max_open=True), 5, "0<=x<5"),
+        ],
+    )
+    def test_range_fail(type, value, expect):
+        with pytest.raises(click.BadParameter) as exc_info:
+            type.convert(value, None, None)
+    
+>       assert expect in exc_info.value.message
+E       AssertionError: assert '4 is not in the range x>=5.' in '4 is not in the range x>=5, step None.'
+E        +  where '4 is not in the range x>=5, step None.' = BadParameter('4 is not in the range x>=5, step None.').message
+E        +    where BadParameter('4 is not in the range x>=5, step None.') = <ExceptionInfo BadParameter('4 is not in the range x>=5, step None.') tblen=4>.value
+
+tests/test_types/test_IntRange.py:38: AssertionError
+_____________ test_range_fail[type2-6-6 is not in the range x<=5.] _____________
+
+type = <IntRange x<=5, step None>, value = '6'
+expect = '6 is not in the range x<=5.'
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "6", "6 is not in the range 0<=x<=5."),
+            (click.IntRange(5), "4", "4 is not in the range x>=5."),
+            (click.IntRange(max=5), "6", "6 is not in the range x<=5."),
+            (click.IntRange(0, 5, min_open=True), 0, "0<x<=5"),
+            (click.IntRange(0, 5, max_open=True), 5, "0<=x<5"),
+        ],
+    )
+    def test_range_fail(type, value, expect):
+        with pytest.raises(click.BadParameter) as exc_info:
+            type.convert(value, None, None)
+    
+>       assert expect in exc_info.value.message
+E       AssertionError: assert '6 is not in the range x<=5.' in '6 is not in the range x<=5, step None.'
+E        +  where '6 is not in the range x<=5, step None.' = BadParameter('6 is not in the range x<=5, step None.').message
+E        +    where BadParameter('6 is not in the range x<=5, step None.') = <ExceptionInfo BadParameter('6 is not in the range x<=5, step None.') tblen=4>.value
+
+tests/test_types/test_IntRange.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_describe_and_repr - AssertionError:...
+FAILED tests/test_harbor_feature.py::test_step_in_help_and_cli - AssertionErr...
+FAILED tests/test_options.py::test_counting - assert "Invalid value for '-v':...
+FAILED tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type1-1<x<32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type2-x>=1] - A...
+FAILED tests/test_options.py::test_intrange_default_help_text[type3-x<=32] - ...
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type1-4-4 is not in the range x>=5.]
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type2-6-6 is not in the range x<=5.]
+10 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.10s
+pytest exit code: 1

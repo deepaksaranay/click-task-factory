@@ -1,0 +1,12 @@
+{
+  "reward": 0.9666666666666667,
+  "fail_to_pass_total": 30,
+  "fail_to_pass_passed": 29,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_duration_range_message[kwargs2-1h-1:00:00 is not in the range 0:00:01<=x<=0:05:00.]"
+  ]
+}

@@ -1,0 +1,40 @@
+Applied reference solution for click-prompt-max-attempts
+
+
+tests/test_harbor_feature.py:50: AssertionError
+_______________________ test_option_prompt_max_attempts ________________________
+
+runner = <click.testing.CliRunner object at 0x7f938536e4a0>
+
+    def test_option_prompt_max_attempts(runner):
+        @click.command()
+        @click.option("--count", type=int, prompt=True, prompt_max_attempts=1)
+        def cli(count):
+            click.echo(f"count={count}")
+    
+        result = runner.invoke(cli, input="nope\n5\n")
+        assert result.exit_code == 1
+        assert "count=" not in result.output
+>       assert "Too many invalid attempts" in result.output
+E       assert 'Too many invalid attempts' in ''
+E        +  where '' = <Result ValueError("'max_attempts' must be at least 1.")>.output
+
+tests/test_harbor_feature.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_empty_input_does_not_count - Assert...
+FAILED tests/test_harbor_feature.py::test_option_prompt_max_attempts - assert...
+2 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.18s
+pytest exit code: 1
+{
+  "reward": 0.75,
+  "fail_to_pass_total": 8,
+  "fail_to_pass_passed": 6,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_empty_input_does_not_count",
+    "tests/test_harbor_feature.py::test_option_prompt_max_attempts"
+  ]
+}

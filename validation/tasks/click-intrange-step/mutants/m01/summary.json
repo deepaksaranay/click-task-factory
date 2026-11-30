@@ -1,0 +1,25 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 9,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 9,
+  "pass_to_pass_failed_examples": [
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]",
+    "tests/test_options.py::test_counting",
+    "tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]",
+    "tests/test_options.py::test_intrange_default_help_text[type3-x<=32]",
+    "tests/test_types/test_IntRange.py::test_range[type3-5-5]",
+    "tests/test_types/test_IntRange.py::test_range[type6-6-5]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type2-6-6 is not in the range x<=5.]",
+    "tests/test_types/test_IntRange.py::test_range_fail[type3-0-0<x<=5]"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_describe_and_repr",
+    "tests/test_harbor_feature.py::test_step_accepts_values_on_grid",
+    "tests/test_harbor_feature.py::test_step_in_help_and_cli",
+    "tests/test_harbor_feature.py::test_step_of_one_accepts_every_integer"
+  ]
+}

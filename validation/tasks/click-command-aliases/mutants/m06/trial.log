@@ -1,0 +1,63 @@
+Applied reference solution for click-command-aliases
+
+FAILED tests/test_shell_completion.py::test_group - AssertionError: assert []...
+FAILED tests/test_shell_completion.py::test_nested_group[args0--expect0] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args1--expect1] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args2--expect2] - As...
+FAILED tests/test_shell_completion.py::test_nested_group[args3---expect3] - A...
+FAILED tests/test_shell_completion.py::test_nested_group[args5---expect5] - A...
+FAILED tests/test_shell_completion.py::test_group_command_same_option - Asser...
+FAILED tests/test_shell_completion.py::test_chained - AssertionError: assert ...
+FAILED tests/test_shell_completion.py::test_help_option - AssertionError: ass...
+FAILED tests/test_shell_completion.py::test_hidden - AssertionError: assert [...
+FAILED tests/test_shell_completion.py::test_add_different_name - AssertionErr...
+FAILED tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\nplain,b\n]
+FAILED tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\n]
+FAILED tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\na\n_\nplain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\nplain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env5-plain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[fish-env6-plain,b\tbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[powershell-env7-plain\na\n_\nplain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_full_complete[powershell-env8-plain\nb\nbee\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env0-plain\na\n_\nplain\nb\nbee\nplain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env1-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+FAILED tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env2-plain\nc\\:d\ncee:dee\nplain\nc:e\n_\n]
+77 failed, 2368 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.95s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 11,
+  "fail_to_pass_passed": 7,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 73,
+  "pass_to_pass_failed_examples": [
+    "tests/test_arguments.py::test_nested_subcommand_help",
+    "tests/test_arguments.py::test_subcommand_help",
+    "tests/test_basic.py::test_basic_group",
+    "tests/test_basic.py::test_group_commands_dict",
+    "tests/test_basic.py::test_group_from_list",
+    "tests/test_basic.py::test_summary_line",
+    "tests/test_chain.py::test_args_and_chain",
+    "tests/test_chain.py::test_basic_chaining",
+    "tests/test_chain.py::test_chaining_help[args2-SDIST HELP]",
+    "tests/test_chain.py::test_chaining_help[args3-BDIST HELP]",
+    "tests/test_chain.py::test_chaining_help[args4-SDIST HELP]",
+    "tests/test_chain.py::test_chaining_with_arguments",
+    "tests/test_chain.py::test_chaining_with_options",
+    "tests/test_chain.py::test_group_arg_behavior",
+    "tests/test_chain.py::test_pipeline[args1-foo \\n bar-expect1]",
+    "tests/test_chain.py::test_pipeline[args2-foo \\n bar-expect2]",
+    "tests/test_command_decorators.py::test_group_no_parens",
+    "tests/test_commands.py::test_auto_shorthelp",
+    "tests/test_commands.py::test_custom_parser",
+    "tests/test_commands.py::test_default_maps"
+  ],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_get_command_resolves_alias",
+    "tests/test_harbor_feature.py::test_help_shows_aliases",
+    "tests/test_harbor_feature.py::test_invoke_by_primary_name_and_aliases",
+    "tests/test_harbor_feature.py::test_invoked_subcommand_is_primary_name"
+  ]
+}

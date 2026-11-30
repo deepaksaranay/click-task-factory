@@ -1,0 +1,49 @@
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+
+src/click/decorators.py:248: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_attribute_is_normalised - TypeError...
+FAILED tests/test_harbor_feature.py::test_single_option_allowed - TypeError: ...
+FAILED tests/test_harbor_feature.py::test_none_given_allowed - TypeError: Com...
+FAILED tests/test_harbor_feature.py::test_two_options_conflict - TypeError: C...
+FAILED tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order
+FAILED tests/test_harbor_feature.py::test_environment_variable_counts_as_explicit
+FAILED tests/test_harbor_feature.py::test_defaults_do_not_count - TypeError: ...
+FAILED tests/test_harbor_feature.py::test_argument_label - TypeError: Command...
+FAILED tests/test_harbor_feature.py::test_unknown_parameter_name_raises - Typ...
+FAILED tests/test_harbor_feature.py::test_group_of_one_raises - TypeError: Co...
+FAILED tests/test_harbor_feature.py::test_help_not_blocked - TypeError: Comma...
+FAILED tests/test_harbor_feature.py::test_works_on_groups - TypeError: Comman...
+FAILED tests/test_harbor_feature.py::test_resilient_parsing_skips_check - Typ...
+13 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.91s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 13,
+  "fail_to_pass_passed": 0,
+  "pass_to_pass_total": 2434,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_argument_label",
+    "tests/test_harbor_feature.py::test_attribute_is_normalised",
+    "tests/test_harbor_feature.py::test_defaults_do_not_count",
+    "tests/test_harbor_feature.py::test_environment_variable_counts_as_explicit",
+    "tests/test_harbor_feature.py::test_group_of_one_raises",
+    "tests/test_harbor_feature.py::test_help_not_blocked",
+    "tests/test_harbor_feature.py::test_none_given_allowed",
+    "tests/test_harbor_feature.py::test_resilient_parsing_skips_check",
+    "tests/test_harbor_feature.py::test_single_option_allowed",
+    "tests/test_harbor_feature.py::test_three_options_conflict_listed_in_group_order",
+    "tests/test_harbor_feature.py::test_two_options_conflict",
+    "tests/test_harbor_feature.py::test_unknown_parameter_name_raises",
+    "tests/test_harbor_feature.py::test_works_on_groups"
+  ]
+}

@@ -1,0 +1,40 @@
+Applied reference solution for click-prompt-max-attempts
+
+            ^^^^^^^^^^^^^^^^^^^
+src/click/termui.py:249: in prompt_func
+    return _readline_prompt(f, text, err)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/termui.py:105: in _readline_prompt
+    return func(text)
+           ^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_pytest.capture.DontReadFromInput object at 0x7f8b1b2296a0>, size = -1
+
+    def read(self, size: int = -1) -> str:
+>       raise OSError(
+            "pytest: reading from stdin while output is captured!  Consider using `-s`."
+        )
+E       OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+
+../../venv/lib/python3.13/site-packages/_pytest/capture.py:229: OSError
+----------------------------- Captured stdout call -----------------------------
+x: 
+=========================== short test summary info ============================
+FAILED tests/test_harbor_feature.py::test_invalid_max_attempts[0] - OSError: ...
+FAILED tests/test_harbor_feature.py::test_invalid_max_attempts[-3] - OSError:...
+2 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.02s
+pytest exit code: 1
+{
+  "reward": 0.75,
+  "fail_to_pass_total": 8,
+  "fail_to_pass_passed": 6,
+  "pass_to_pass_total": 2435,
+  "pass_to_pass_failed": 0,
+  "pass_to_pass_failed_examples": [],
+  "collection_errors": [],
+  "feature_tests_failing": [
+    "tests/test_harbor_feature.py::test_invalid_max_attempts[-3]",
+    "tests/test_harbor_feature.py::test_invalid_max_attempts[0]"
+  ]
+}
